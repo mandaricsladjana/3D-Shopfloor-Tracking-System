@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","Line","Issue","Category","Shift","Production","DefectDetail","Complaints","CorrectiveActions","EightD"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Line
+ref table Issue
+ref table Category
+ref table Shift
+ref table Production
+ref table DefectDetail
+ref table Complaints
+ref table CorrectiveActions
+ref table EightD
+ref table Date
+ref table TargetMetric
+ref table InsightSlot
+ref table _Measures
+
+ref cultureInfo en-US

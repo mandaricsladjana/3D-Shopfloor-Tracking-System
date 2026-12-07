@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\Dell\Desktop\3D Shopfloor Tracking System\sm-analytics-powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 9a1c43e0-20b6-021d-b5c1-2a913747ce7a
+
+	annotation PBI_ResultType = Text

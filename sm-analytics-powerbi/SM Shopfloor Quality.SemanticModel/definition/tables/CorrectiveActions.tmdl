@@ -1,0 +1,118 @@
+table CorrectiveActions
+	lineageTag: fbf77841-455f-7dfb-8427-368374ac94ed
+
+	column 'CA ID'
+		dataType: string
+		lineageTag: 6665f524-78fa-7672-9460-d195b9bb0e6b
+		summarizeBy: none
+		sourceColumn: CA ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line ID'
+		dataType: string
+		lineageTag: d5511bd8-cf9d-7778-9a04-c560075798a9
+		summarizeBy: none
+		sourceColumn: Line ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column IssueCode
+		dataType: string
+		isHidden
+		lineageTag: aef9d053-56c1-7ffd-44f8-0f120174d61c
+		summarizeBy: none
+		sourceColumn: IssueCode
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 51b8b1e6-c0b0-bd3a-c683-2f18fe099ce7
+		summarizeBy: none
+		sourceColumn: Source
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 1c48e71e-b2d2-c6a6-9a72-34642b35d961
+		summarizeBy: none
+		sourceColumn: Action
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: ddd8cd7a-67a7-af1c-df54-a1de1244b2bb
+		summarizeBy: none
+		sourceColumn: Owner
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Opened
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: b4eac485-9f00-2e29-2c67-e01114e4ff8c
+		summarizeBy: none
+		sourceColumn: Opened
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 99350979-c0bd-0aba-6b1c-3bb39c277a95
+		summarizeBy: none
+		sourceColumn: Due Date
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Closed
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 0e067ae7-488b-1979-94c0-50294c94d03c
+		summarizeBy: none
+		sourceColumn: Closed
+	
+		annotation SummarizationSetBy = Automatic
+
+	column '8D ID'
+		dataType: string
+		lineageTag: 1f90e2c0-3e06-c330-c3d6-cdef2ecacd77
+		summarizeBy: none
+		sourceColumn: 8D ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column PreOccurrences
+		dataType: int64
+		isHidden
+		lineageTag: 13c0eeb5-b842-f308-f285-fdd1ffa02998
+		summarizeBy: sum
+		sourceColumn: PreOccurrences
+	
+		annotation SummarizationSetBy = Automatic
+
+	column PreProduced
+		dataType: int64
+		isHidden
+		lineageTag: 9f43d1cf-1079-5e36-2b98-4cb0b1188aeb
+		summarizeBy: sum
+		sourceColumn: PreProduced
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition CorrectiveActions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "CorrectiveActions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"CAID", type text}, {"LineID", type text}, {"IssueCode", type text}, {"Source", type text}, {"Action", type text}, {"Owner", type text}, {"Opened", type date}, {"Due", type date}, {"Closed", type date}, {"EightDID", type text}, {"PreOccurrences", Int64.Type}, {"PreProduced", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"CAID", "CA ID"}, {"LineID", "Line ID"}, {"Due", "Due Date"}, {"EightDID", "8D ID"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

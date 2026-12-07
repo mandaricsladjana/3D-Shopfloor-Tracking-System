@@ -1,0 +1,45 @@
+table TargetMetric
+	lineageTag: cb7c462b-6121-8012-e9bf-eddee19c9413
+
+	column Metric
+		dataType: string
+		lineageTag: fa209a38-9866-62b3-dafe-130961816b92
+		summarizeBy: none
+		sourceColumn: [Metric]
+		sortByColumn: Sort
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		isHidden
+		lineageTag: 463b0888-9a37-f9ba-ec55-182e8fd9c361
+		summarizeBy: none
+		sourceColumn: [Key]
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: 624cbfec-179b-b5c5-8816-0358ba46ee94
+		summarizeBy: none
+		sourceColumn: [Sort]
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition TargetMetric = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Metric", STRING, "Key", STRING, "Sort", INTEGER,
+				    {
+				        { "Defect rate (PPM)", "ppm", 1 },
+				        { "First pass yield", "fpy", 2 },
+				        { "Scrap rate", "scrap", 3 },
+				        { "Rework rate", "rework", 4 },
+				        { "COPQ per unit", "copq", 5 }
+				    }
+				)
+
+	annotation PBI_Id = fcc0ad790aaab486e1fc980231841da4

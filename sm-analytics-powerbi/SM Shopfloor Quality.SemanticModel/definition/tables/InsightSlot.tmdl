@@ -1,0 +1,18 @@
+table InsightSlot
+	lineageTag: 584c5a97-b681-22ab-e789-648548a4bab8
+
+	column Slot
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bfc4b81-7d3e-660f-57ca-8cd16c3dde4f
+		summarizeBy: none
+		sourceColumn: [Slot]
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition InsightSlot = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(GENERATESERIES(1, 13, 1), "Slot", [Value])
+
+	annotation PBI_Id = 9d1307996ee667a76fde823eefc295bd

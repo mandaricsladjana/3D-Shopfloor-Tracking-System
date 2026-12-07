@@ -1,0 +1,11 @@
+LineID,LineNo,LineCode,LineShort,LineName,LineLabel,LineType,Product,ScrapUnitCost,ReworkUnitCost,TargetPPM,TargetScrapPct,TargetReworkPct,TargetCOPQPerUnit,TargetFPYPct,MapX,MapY
+L01,1,LINE 01,L01,Assembly,L01 · Assembly,assembly,Door module sub-assembly,42,8,9000,0.15,0.85,0.2,99.1,0.37684,0.67164
+L02,2,LINE 02,L02,Assembly,L02 · Assembly,assembly,Instrument panel module,38,7,10000,0.14,0.95,0.16,99,0.45237,0.62142
+L03,3,LINE 03,L03,Machining,L03 · Machining,machining,Steering knuckle,65,18,15000,0.6,1,0.6,98.5,0.53521,0.56634
+L04,4,LINE 04,L04,Machining,L04 · Machining,machining,Brake caliper housing,58,16,15000,0.6,1,0.55,98.5,0.62649,0.50565
+L05,5,LINE 05,L05,Welding,L05 · Welding,welding,Rear subframe,145,28,15000,0.7,0.9,1.25,98.5,0.72756,0.43845
+L06,6,LINE 06,L06,Welding,L06 · Welding,welding,Body side panel,120,26,15000,0.7,0.9,1.1,98.5,0.31793,0.62651
+L07,7,LINE 07,L07,Painting,L07 · Painting,painting,Body top coat,85,32,25000,0.6,2,1.2,97.5,0.3939,0.57193
+L08,8,LINE 08,L08,Final Assembly,L08 · Final Assembly,final,Vehicle trim & chassis,210,24,12000,0.25,1,0.9,98.8,0.47757,0.51183
+L09,9,LINE 09,L09,Testing,L09 · Testing,testing,End-of-line vehicle test,180,20,10000,0.3,0.75,0.75,99,0.57017,0.4453
+L10,10,LINE 10,L10,Packaging,L10 · Packaging,packaging,Service parts & CKD packing,12,4,3500,0.045,0.3,0.08,99.65,0.67321,0.37128

@@ -1,0 +1,4 @@
+shift_code,shift_name,start_time,end_time,sort_order
+A,Shift A,06:00,14:00,1
+B,Shift B,14:00,22:00,2
+C,Shift C,22:00,06:00,3

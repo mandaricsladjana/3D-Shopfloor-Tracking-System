@@ -1,0 +1,92 @@
+table Complaints
+	lineageTag: a97d5b05-9afd-14f1-2f64-d3c851214783
+
+	column 'Complaint ID'
+		dataType: string
+		lineageTag: c6a367f5-80eb-9a25-a1ab-5dbe66ee16c0
+		summarizeBy: none
+		sourceColumn: Complaint ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line ID'
+		dataType: string
+		lineageTag: 2d4f0b34-9203-da86-5bcf-6993a73f2882
+		summarizeBy: none
+		sourceColumn: Line ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e593474b-4d21-951c-e896-f2b3aab08954
+		summarizeBy: none
+		sourceColumn: Date
+	
+		annotation SummarizationSetBy = Automatic
+
+	column IssueCode
+		dataType: string
+		isHidden
+		lineageTag: a4c33bb5-0c43-721a-0f53-cbbf98e0fbff
+		summarizeBy: none
+		sourceColumn: IssueCode
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: c2f56c03-28dd-ba46-350d-dd4c1c61d699
+		summarizeBy: none
+		sourceColumn: Customer
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: e48937b3-ad0b-7014-f5c4-13a001dfd02b
+		summarizeBy: sum
+		sourceColumn: Qty
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: €#,0
+		lineageTag: 50ba297f-5f3f-6ee0-5d32-0ac16f2065b2
+		summarizeBy: sum
+		sourceColumn: Cost
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Related'
+		dataType: string
+		lineageTag: 7ddfd9c0-fcd4-2b3f-34f2-417a3faa88ac
+		summarizeBy: none
+		sourceColumn: Supplier Related
+	
+		annotation SummarizationSetBy = Automatic
+
+	column '8D ID'
+		dataType: string
+		lineageTag: 9e02e06f-c6d1-d83c-c417-c73c7a53384f
+		summarizeBy: none
+		sourceColumn: 8D ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition Complaints = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Complaints.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"ComplaintID", type text}, {"LineID", type text}, {"Date", type date}, {"IssueCode", type text}, {"Customer", type text}, {"Qty", Int64.Type}, {"Cost", type number}, {"SupplierRelated", type text}, {"EightDID", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"ComplaintID", "Complaint ID"}, {"LineID", "Line ID"}, {"SupplierRelated", "Supplier Related"}, {"EightDID", "8D ID"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

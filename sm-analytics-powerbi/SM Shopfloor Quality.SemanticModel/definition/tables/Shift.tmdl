@@ -1,0 +1,51 @@
+table Shift
+	lineageTag: 7348d39b-a3c2-d911-0994-066efc390c3a
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: 000e1a23-9dca-652d-7e31-9cacb2ca82cc
+		summarizeBy: none
+		sourceColumn: ShiftID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Shift
+		dataType: string
+		lineageTag: daab9d94-6ed5-9985-1d68-c6952d7af03c
+		summarizeBy: none
+		sourceColumn: Shift
+		sortByColumn: 'Sort Order'
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Hours
+		dataType: string
+		lineageTag: dfc457d6-84b9-be11-7103-f65f00ff88ea
+		summarizeBy: none
+		sourceColumn: Hours
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		lineageTag: 64644551-daec-065d-98c7-3039c22018fc
+		summarizeBy: none
+		sourceColumn: Sort Order
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition Shift = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Shift.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"ShiftID", type text}, {"Shift", type text}, {"Hours", type text}, {"SortOrder", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"SortOrder", "Sort Order"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

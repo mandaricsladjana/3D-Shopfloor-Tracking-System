@@ -1,0 +1,20 @@
+# dependencies & builds
+node_modules/
+sm-analytics-shopfloor/dist/
+sm-analytics-powerbi/visual-shopfloor3d/dist/
+sm-analytics-powerbi/visual-shopfloor3d/.tmp/
+sm-analytics-powerbi/visual-shopfloor3d/lib/shopfloor3d.js
+webpack.statistics*.html
+
+# Power BI local state (PBIP)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# generated download bundle (rebuild from data-pipeline/)
+*.zip
+
+# local tooling
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini

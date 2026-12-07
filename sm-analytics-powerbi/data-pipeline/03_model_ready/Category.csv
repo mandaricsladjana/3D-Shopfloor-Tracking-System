@@ -1,0 +1,9 @@
+CategoryID,Category,CategoryShort,SortOrder
+dimensional,Dimensional deviations,Dimensional,1
+surface,Surface defects,Surface,2
+assembly,Assembly errors,Assembly,3
+missing,Missing components,Missing comp.,4
+positioning,Incorrect positioning,Positioning,5
+welding,Welding defects,Welding,6
+material,Material defects,Material,7
+functional,Functional failures,Functional,8

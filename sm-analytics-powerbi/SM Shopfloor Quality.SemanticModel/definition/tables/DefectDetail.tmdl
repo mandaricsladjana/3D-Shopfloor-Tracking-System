@@ -1,0 +1,89 @@
+table DefectDetail
+	lineageTag: 45880879-5e5c-dc7d-eb10-6750b8d256e1
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 45a8fc0b-7e21-5e65-4fac-3fdc97a1e1c0
+		summarizeBy: none
+		sourceColumn: Date
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: e0523c07-802c-6226-97e0-711d543282a6
+		summarizeBy: none
+		sourceColumn: ShiftID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column IssueCode
+		dataType: string
+		isHidden
+		lineageTag: 62c9c96b-ed49-84d6-0453-e985096b04f7
+		summarizeBy: none
+		sourceColumn: IssueCode
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Occurrences
+		dataType: int64
+		isHidden
+		lineageTag: 5db2d044-4167-c0a5-1252-c5bae3b650aa
+		summarizeBy: sum
+		sourceColumn: Occurrences
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ScrapUnits
+		dataType: int64
+		isHidden
+		lineageTag: 8a0fd2c1-0620-7634-2e27-8fec965f6195
+		summarizeBy: sum
+		sourceColumn: ScrapUnits
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ReworkUnits
+		dataType: int64
+		isHidden
+		lineageTag: 4267a9f9-c11a-bf36-c6e3-9fb41b4f49eb
+		summarizeBy: sum
+		sourceColumn: ReworkUnits
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ScrapCost
+		dataType: double
+		isHidden
+		lineageTag: 87924ae4-8a79-092c-7d17-6369700c811e
+		summarizeBy: sum
+		sourceColumn: ScrapCost
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ReworkCost
+		dataType: double
+		isHidden
+		lineageTag: e0fa0d0a-433d-199a-bd1c-3a535e049a1d
+		summarizeBy: sum
+		sourceColumn: ReworkCost
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition DefectDetail = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DefectDetail.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"Date", type date}, {"ShiftID", type text}, {"IssueCode", type text}, {"Occurrences", Int64.Type}, {"ScrapUnits", Int64.Type}, {"ReworkUnits", Int64.Type}, {"ScrapCost", type number}, {"ReworkCost", type number}}, "en-US"),
+				    Renamed = Typed
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

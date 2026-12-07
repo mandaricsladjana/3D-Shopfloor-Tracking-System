@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SM Shopfloor Quality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "819d4997-c7ca-4423-81bd-2e56d20073dc"
+  }
+}

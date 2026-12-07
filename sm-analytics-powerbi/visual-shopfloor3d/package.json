@@ -1,0 +1,18 @@
+{
+  "name": "sm-shopfloor-3d-visual",
+  "description": "Power BI custom visual: live, rotatable 3D shopfloor (SM Analytics)",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build:scene": "cd ../../sm-analytics-shopfloor && npx vite build -c vite.pbi.config.js",
+    "package": "pbiviz package"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "5.11.1"
+  },
+  "devDependencies": {
+    "powerbi-visuals-tools": "7.2.2",
+    "typescript": "5.5.4"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "plant": "Plant North · Vehicle & Components",
+  "units": "metres",
+  "hall": {
+    "x_min": -22,
+    "x_max": 22,
+    "z_min": -22.5,
+    "z_max": 22.5,
+    "height": 10
+  },
+  "render": {
+    "image": "shopfloor-3d.png",
+    "width_px": 2768,
+    "height_px": 1856,
+    "camera_position": [
+      47.42,
+      47.541,
+      55.983
+    ],
+    "camera_target": [
+      1.5,
+      0,
+      2.5
+    ],
+    "fov_deg": 30
+  },
+  "lines": [
+    {
+      "line_id": "L01",
+      "label": "LINE 01",
+      "area": "Assembly",
+      "product": "Door module sub-assembly",
+      "row": "North",
+      "floor_position_m": {
+        "x": -16,
+        "z": -11
+      },
+      "facing": "south",
+      "workstations": [
+        "OP10 Component Loading",
+        "OP20 Press-Fit Station",
+        "OP30 Screwdriving Cell",
+        "OP40 Clip & Connector Assy",
+        "OP50 Vision Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.37684,
+        "y": 0.67164
+      }
+    },
+    {
+      "line_id": "L02",
+      "label": "LINE 02",
+      "area": "Assembly",
+      "product": "Instrument panel module",
+      "row": "North",
+      "floor_position_m": {
+        "x": -8,
+        "z": -11
+      },
+      "facing": "south",
+      "workstations": [
+        "OP10 Component Loading",
+        "OP20 Press-Fit Station",
+        "OP30 Screwdriving Cell",
+        "OP40 Clip & Connector Assy",
+        "OP50 Vision Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.45237,
+        "y": 0.62142
+      }
+    },
+    {
+      "line_id": "L03",
+      "label": "LINE 03",
+      "area": "Machining",
+      "product": "Steering knuckle",
+      "row": "North",
+      "floor_position_m": {
+        "x": 0,
+        "z": -11
+      },
+      "facing": "south",
+      "workstations": [
+        "OP10 CNC Turning",
+        "OP20 CNC Milling",
+        "OP30 Drilling & Tapping",
+        "OP40 Deburr & Wash",
+        "OP50 CMM Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.53521,
+        "y": 0.56634
+      }
+    },
+    {
+      "line_id": "L04",
+      "label": "LINE 04",
+      "area": "Machining",
+      "product": "Brake caliper housing",
+      "row": "North",
+      "floor_position_m": {
+        "x": 8,
+        "z": -11
+      },
+      "facing": "south",
+      "workstations": [
+        "OP10 CNC Turning",
+        "OP20 CNC Milling",
+        "OP30 Drilling & Tapping",
+        "OP40 Deburr & Wash",
+        "OP50 CMM Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.62649,
+        "y": 0.50565
+      }
+    },
+    {
+      "line_id": "L05",
+      "label": "LINE 05",
+      "area": "Welding",
+      "product": "Rear subframe",
+      "row": "North",
+      "floor_position_m": {
+        "x": 16,
+        "z": -11
+      },
+      "facing": "south",
+      "workstations": [
+        "OP10 Part Loading & Clamping",
+        "OP20 Robotic MIG Cell 1",
+        "OP30 Robotic MIG Cell 2",
+        "OP40 Spot Welding",
+        "OP50 Weld Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.72756,
+        "y": 0.43845
+      }
+    },
+    {
+      "line_id": "L06",
+      "label": "LINE 06",
+      "area": "Welding",
+      "product": "Body side panel",
+      "row": "South",
+      "floor_position_m": {
+        "x": -16,
+        "z": 11
+      },
+      "facing": "north",
+      "workstations": [
+        "OP10 Part Loading & Clamping",
+        "OP20 Robotic MIG Cell 1",
+        "OP30 Robotic MIG Cell 2",
+        "OP40 Spot Welding",
+        "OP50 Weld Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.31793,
+        "y": 0.62651
+      }
+    },
+    {
+      "line_id": "L07",
+      "label": "LINE 07",
+      "area": "Painting",
+      "product": "Body top coat",
+      "row": "South",
+      "floor_position_m": {
+        "x": -8,
+        "z": 11
+      },
+      "facing": "north",
+      "workstations": [
+        "OP10 Pre-treatment",
+        "OP20 E-Coat",
+        "OP30 Primer Booth",
+        "OP40 Top Coat Booth",
+        "OP50 Paint Audit"
+      ],
+      "marker_image_xy": {
+        "x": 0.3939,
+        "y": 0.57193
+      }
+    },
+    {
+      "line_id": "L08",
+      "label": "LINE 08",
+      "area": "Final Assembly",
+      "product": "Vehicle trim & chassis",
+      "row": "South",
+      "floor_position_m": {
+        "x": 0,
+        "z": 11
+      },
+      "facing": "north",
+      "workstations": [
+        "OP10 Marriage Station",
+        "OP20 Interior Trim",
+        "OP30 Electrical Harness",
+        "OP40 Fluids Fill",
+        "OP50 Final Inspection"
+      ],
+      "marker_image_xy": {
+        "x": 0.47757,
+        "y": 0.51183
+      }
+    },
+    {
+      "line_id": "L09",
+      "label": "LINE 09",
+      "area": "Testing",
+      "product": "End-of-line vehicle test",
+      "row": "South",
+      "floor_position_m": {
+        "x": 8,
+        "z": 11
+      },
+      "facing": "north",
+      "workstations": [
+        "OP10 Leak Test",
+        "OP20 Electrical EOL Test",
+        "OP30 Roller Dyno",
+        "OP40 ADAS Calibration",
+        "OP50 Audit Station"
+      ],
+      "marker_image_xy": {
+        "x": 0.57017,
+        "y": 0.4453
+      }
+    },
+    {
+      "line_id": "L10",
+      "label": "LINE 10",
+      "area": "Packaging",
+      "product": "Service parts & CKD packing",
+      "row": "South",
+      "floor_position_m": {
+        "x": 16,
+        "z": 11
+      },
+      "facing": "north",
+      "workstations": [
+        "OP10 Final Labelling",
+        "OP20 Dunnage Loading",
+        "OP30 Packing",
+        "OP40 Stretch Wrap",
+        "OP50 Shipping Audit"
+      ],
+      "marker_image_xy": {
+        "x": 0.67321,
+        "y": 0.37128
+      }
+    }
+  ]
+}

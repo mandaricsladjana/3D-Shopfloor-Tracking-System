@@ -1,0 +1,9 @@
+category_id,category_name,short_name,sort_order,scrap_probability
+dimensional,Dimensional deviations,Dimensional,1,0.38
+surface,Surface defects,Surface,2,0.1
+assembly,Assembly errors,Assembly,3,0.07
+missing,Missing components,Missing comp.,4,0.04
+positioning,Incorrect positioning,Positioning,5,0.15
+welding,Welding defects,Welding,6,0.55
+material,Material defects,Material,7,0.72
+functional,Functional failures,Functional,8,0.28

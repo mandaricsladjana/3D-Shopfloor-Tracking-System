@@ -1,0 +1,1283 @@
+table _Measures
+	lineageTag: 5d057e6e-e53f-d253-0f91-d4fcd4c78bb1
+
+	column Hidden
+		dataType: string
+		isHidden
+		lineageTag: 497aaa05-e30e-d60f-421a-7ca38d247b6d
+		summarizeBy: none
+		sourceColumn: [Hidden]
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				ROW("Hidden", BLANK())
+
+	/// Units produced
+	measure Produced = SUM(Production[Produced])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 931441be-e15f-74fb-bc59-4e4b759fffae
+
+	/// Units with at least one defect (scrap + rework)
+	measure 'Defective Units' = SUM(Production[Defective])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 4950e3a7-7a66-0cbf-5ec4-5d71c732dd53
+
+	measure 'Passed Units' = SUM(Production[Passed])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 20ace01a-af10-d25a-d534-0d401b0c50ae
+
+	/// Defect occurrences (a unit can carry more than one)
+	measure 'Defect Occurrences' = SUM(DefectDetail[Occurrences])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 2a4fe58a-bf7d-4452-37ce-0697ee722af9
+
+	measure 'Scrap Units' = SUM(DefectDetail[ScrapUnits])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: f780d573-dc3c-7e83-b78c-81911e7c2bb6
+
+	measure 'Rework Units' = SUM(DefectDetail[ReworkUnits])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: cca6b952-3466-7f6f-7ede-6af1e84118e3
+
+	measure 'Scrap Cost' = SUM(DefectDetail[ScrapCost])
+		formatString: €#,0
+		displayFolder: 1 Base
+		lineageTag: 0341c1c7-9129-141b-3890-6849cfa9b303
+
+	measure 'Rework Cost' = SUM(DefectDetail[ReworkCost])
+		formatString: €#,0
+		displayFolder: 1 Base
+		lineageTag: f7b478f2-3785-ddaa-d06a-02aea0723c10
+
+	/// External failure cost from customer complaints
+	measure 'External Cost' = SUM(Complaints[Cost])
+		formatString: €#,0
+		displayFolder: 1 Base
+		lineageTag: a6f9ee65-bf4b-e3fd-29e3-185d129cd2d8
+
+	measure 'Customer Complaints' = COUNTROWS(Complaints) + 0
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 41739e0d-780d-2f24-ae95-30cc45bcb74f
+
+	measure 'Complaint Qty' = SUM(Complaints[Qty])
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 5b37e422-54bf-d3c3-9274-c3f609517d4e
+
+	/// Defective units per million produced
+	measure 'Defect Rate PPM' = DIVIDE([Defective Units], [Produced]) * 1000000
+		formatString: #,0
+		displayFolder: 2 KPIs
+		lineageTag: c65d50d4-41da-15b4-1905-4f052c95d246
+
+	/// First pass yield
+	measure 'FPY %' = DIVIDE([Passed Units], [Produced])
+		formatString: 0.00%
+		displayFolder: 2 KPIs
+		lineageTag: d53ab23a-af6d-9b51-9c09-ef04441cb4e7
+
+	measure 'Scrap Rate %' = DIVIDE(SUM(Production[Scrap]), [Produced])
+		formatString: 0.00%
+		displayFolder: 2 KPIs
+		lineageTag: 4e2c1f78-971e-b60a-850e-946beaa7e6d2
+
+	measure 'Rework Rate %' = DIVIDE(SUM(Production[Rework]), [Produced])
+		formatString: 0.00%
+		displayFolder: 2 KPIs
+		lineageTag: 03acc666-070c-c9e4-a4b6-a6d62f291a72
+
+	/// Cost of poor quality = scrap + rework + external failure
+	measure COPQ = [Scrap Cost] + [Rework Cost] + [External Cost]
+		formatString: €#,0
+		displayFolder: 2 KPIs
+		lineageTag: a3a4cea0-13db-c45e-1e5a-0f199c86d4b8
+
+	measure 'COPQ per Unit' = DIVIDE([COPQ], [Produced])
+		formatString: €#,0.00
+		displayFolder: 2 KPIs
+		lineageTag: 78b3b30d-fa10-1a20-80d3-59d3bb7d6892
+
+	measure 'Customer PPM' = DIVIDE([Complaint Qty], [Produced]) * 1000000
+		formatString: #,0
+		displayFolder: 2 KPIs
+		lineageTag: fe529b17-91fc-4820-36b3-3b61fa31d1c2
+
+	/// Defects per unit
+	measure DPU = DIVIDE([Defect Occurrences], [Produced])
+		formatString: 0.0000
+		displayFolder: 2 KPIs
+		lineageTag: 7058ccb5-b84b-cde2-2c1c-e6d211d448ab
+
+	measure 'Target PPM' =
+			VAR _p = [Produced]
+			RETURN
+			    IF(
+			        _p > 0,
+			        DIVIDE(SUMX(VALUES(Line[LineID]), CALCULATE([Produced] * MAX(Line[Target PPM Value]))), _p),
+			        AVERAGE(Line[Target PPM Value])
+			    )
+		formatString: #,0
+		displayFolder: 3 Targets
+		lineageTag: d6e80c56-1e47-3479-9419-131ef856c6d8
+
+	measure 'Target FPY %' = 1 - [Target PPM] / 1000000
+		formatString: 0.00%
+		displayFolder: 3 Targets
+		lineageTag: 7a02cdda-aedc-451f-d464-de7c0ee7639d
+
+	measure 'Target Scrap %' =
+			VAR _p = [Produced]
+			RETURN
+			    IF(
+			        _p > 0,
+			        DIVIDE(SUMX(VALUES(Line[LineID]), CALCULATE([Produced] * MAX(Line[Target Scrap Pct Value]))), _p),
+			        AVERAGE(Line[Target Scrap Pct Value])
+			    ) / 100
+		formatString: 0.00%
+		displayFolder: 3 Targets
+		lineageTag: 0b69b093-9190-3d93-19db-5b887a5458a6
+
+	measure 'Target Rework %' =
+			VAR _p = [Produced]
+			RETURN
+			    IF(
+			        _p > 0,
+			        DIVIDE(SUMX(VALUES(Line[LineID]), CALCULATE([Produced] * MAX(Line[Target Rework Pct Value]))), _p),
+			        AVERAGE(Line[Target Rework Pct Value])
+			    ) / 100
+		formatString: 0.00%
+		displayFolder: 3 Targets
+		lineageTag: 4906c321-8ebd-55d5-c1a3-e3c9cba91a72
+
+	measure 'Target COPQ per Unit' =
+			VAR _p = [Produced]
+			RETURN
+			    IF(
+			        _p > 0,
+			        DIVIDE(SUMX(VALUES(Line[LineID]), CALCULATE([Produced] * MAX(Line[Target COPQ Per Unit Value]))), _p),
+			        AVERAGE(Line[Target COPQ Per Unit Value])
+			    )
+		formatString: €#,0.00
+		displayFolder: 3 Targets
+		lineageTag: 2abdf1ec-66a5-ad27-5e3b-56fe55876585
+
+	measure 'PPM Ratio' = DIVIDE([Defect Rate PPM], [Target PPM])
+		formatString: 0.00
+		displayFolder: 3 Targets
+		lineageTag: 664d9379-f0a7-e931-1e2d-d8d91961c05f
+
+	measure 'Scrap Ratio' = DIVIDE([Scrap Rate %], [Target Scrap %])
+		formatString: 0.00
+		displayFolder: 3 Targets
+		lineageTag: 2cf08dca-c47c-d972-0138-67d92819cd30
+
+	measure 'Rework Ratio' = DIVIDE([Rework Rate %], [Target Rework %])
+		formatString: 0.00
+		displayFolder: 3 Targets
+		lineageTag: 60895f3f-d8ed-bb7b-ebd8-87accc59b8f6
+
+	measure 'COPQ Ratio' = DIVIDE([COPQ per Unit], [Target COPQ per Unit])
+		formatString: 0.00
+		displayFolder: 3 Targets
+		lineageTag: 402ef0ab-3092-66f8-8ae3-dbc1e1dd75b2
+
+	measure 'Targets Met' =
+			IF(
+			    [Produced] > 0,
+			    INT([Defect Rate PPM] <= [Target PPM]) + INT([FPY %] >= [Target FPY %]) + INT([Scrap Rate %] <= [Target Scrap %])
+			        + INT([Rework Rate %] <= [Target Rework %]) + INT([COPQ per Unit] <= [Target COPQ per Unit])
+			)
+		formatString: 0
+		displayFolder: 3 Targets
+		lineageTag: 02a8cfbd-43f4-64c0-e32c-c18ca78f3ed8
+
+	measure 'Targets Met Text' = IF(NOT ISBLANK([Targets Met]), FORMAT([Targets Met], "0") & " / 5")
+		displayFolder: 3 Targets
+		lineageTag: 80957d14-5305-e82d-97a8-4f8f494bc6f0
+
+	measure 'PPM Color' =
+			VAR _r = [PPM Ratio]
+			RETURN
+			    IF(ISBLANK(_r), "#A3A3AD", IF(_r <= 1, "#53C556", IF(_r <= 1.25, "#FBB315", "#EB6263")))
+		displayFolder: 3 Targets
+		lineageTag: b8fa28fd-4f1a-dd7b-1739-28b2f99c5cd1
+
+	measure 'Scrap Color' =
+			VAR _r = [Scrap Ratio]
+			RETURN
+			    IF(ISBLANK(_r), "#A3A3AD", IF(_r <= 1, "#53C556", IF(_r <= 1.25, "#FBB315", "#EB6263")))
+		displayFolder: 3 Targets
+		lineageTag: 405039bd-c4b6-b451-7b0f-a1b5622c39a5
+
+	measure 'Rework Color' =
+			VAR _r = [Rework Ratio]
+			RETURN
+			    IF(ISBLANK(_r), "#A3A3AD", IF(_r <= 1, "#53C556", IF(_r <= 1.25, "#FBB315", "#EB6263")))
+		displayFolder: 3 Targets
+		lineageTag: 0f24a7e5-5d63-2b34-2e63-093c636d2038
+
+	measure 'COPQ Color' =
+			VAR _r = [COPQ Ratio]
+			RETURN
+			    IF(ISBLANK(_r), "#A3A3AD", IF(_r <= 1, "#53C556", IF(_r <= 1.25, "#FBB315", "#EB6263")))
+		displayFolder: 3 Targets
+		lineageTag: 5986b7e9-5e00-d7c1-4eb0-53d8760834e4
+
+	measure 'FPY Color' =
+			VAR _r = DIVIDE([FPY %], [Target FPY %])
+			RETURN
+			    IF(ISBLANK(_r), "#A3A3AD", IF(_r >= 1, "#53C556", IF(_r >= 0.9975, "#FBB315", "#EB6263")))
+		displayFolder: 3 Targets
+		lineageTag: 5180e924-8681-4de4-4cb5-c926e7662354
+
+	/// 1 = within target, 2 = up to 25 % above target, 3 = more than 25 % above (worst of PPM and scrap rate)
+	measure 'Status Level' =
+			VAR _w = MAX([PPM Ratio], [Scrap Ratio])
+			RETURN
+			    IF(NOT ([Produced] > 0), BLANK(), IF(_w <= 1, 1, IF(_w <= 1.25, 2, 3)))
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: 19b872ee-f39f-963e-d083-fea9e27630e1
+
+	measure 'Status Label' = SWITCH([Status Level], 1, "Within target", 2, "Requires attention", 3, "Critical quality issue", "No production")
+		displayFolder: 4 Status
+		lineageTag: 5cc08c1e-f64b-21ed-7ec8-5565c039f4a9
+
+	measure 'Status Short' = SWITCH([Status Level], 1, "On target", 2, "Attention", 3, "Critical", "No data")
+		displayFolder: 4 Status
+		lineageTag: 2ee17fbd-7dc5-2604-a1a8-2d486592c4a3
+
+	measure 'Status Color' = SWITCH([Status Level], 1, "#0AAC23", 2, "#FBB315", 3, "#DC3C3D", "#6E6E78")
+		displayFolder: 4 Status
+		lineageTag: 55b06c21-12e6-c4cd-ed89-fb4e2bff08be
+
+	measure 'Status Text Color' = SWITCH([Status Level], 1, "#53C556", 2, "#FBB315", 3, "#EB6263", "#9C9CA6")
+		displayFolder: 4 Status
+		lineageTag: 26e8248a-64c5-c773-504e-494b66de978d
+
+	measure 'Status Icon' = IF(NOT ISBLANK([Status Level]), "●  " & [Status Short])
+		displayFolder: 4 Status
+		lineageTag: bb8e67df-e8cb-a436-68d6-091c18557785
+
+	measure 'Status Badge' = IF(NOT ISBLANK([Status Level]), "● " & UPPER([Status Label]))
+		displayFolder: 4 Status
+		lineageTag: 923d137c-8744-0bf1-1faa-23acf1ea5668
+
+	measure 'Critical Lines' = COUNTROWS(FILTER(VALUES(Line[LineID]), [Status Level] = 3)) + 0
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: fa15b680-54c5-d92a-82c5-6f082a3f3882
+
+	measure 'Attention Lines' = COUNTROWS(FILTER(VALUES(Line[LineID]), [Status Level] = 2)) + 0
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: 24280dbd-7b14-b1ed-9f68-a0da95b1faef
+
+	measure 'On Target Lines' = COUNTROWS(FILTER(VALUES(Line[LineID]), [Status Level] = 1)) + 0
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: 0bf9d5f5-fb14-6b3b-0458-b155fa67dde9
+
+	measure 'Lines Below FPY Target' = COUNTROWS(FILTER(VALUES(Line[LineID]), [FPY %] < [Target FPY %])) + 0
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: 3cb57a22-9ac2-8b17-69e2-67e65d84efda
+
+	/// Constant bubble size for the shopfloor map markers
+	measure 'Marker Size' = IF([Produced] > 0, 1)
+		formatString: 0
+		displayFolder: 4 Status
+		lineageTag: e6ea27e5-5b53-0537-1e3b-ae754ffd9189
+
+	measure 'Line Title' =
+			IF(
+			    HASONEVALUE(Line[LineID]),
+			    SELECTEDVALUE(Line[Line Code]) & "  ·  " & UPPER(SELECTEDVALUE(Line[Line Name])) & "  ·  " & SELECTEDVALUE(Line[Product]),
+			    "All production lines"
+			)
+		displayFolder: 4 Status
+		lineageTag: 8474976f-edb9-04cf-c4d3-f4d7dec1f0d3
+
+	measure 'Period Label' = FORMAT(MIN('Date'[Date]), "dd mmm yyyy") & " – " & FORMAT(MAX('Date'[Date]), "dd mmm yyyy") & "  ·  " & FORMAT(INT(MAX('Date'[Date]) - MIN('Date'[Date])) + 1, "0") & " days"
+		displayFolder: 4 Status
+		lineageTag: 3db6e75d-c468-5e46-0713-bc66006c7445
+
+	measure 'Produced Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Produced], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: #,0
+		displayFolder: 5 Prior period
+		lineageTag: 1342a6fa-4590-7af4-1eb2-01aea768411d
+
+	measure 'Defective Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Defective Units], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: #,0
+		displayFolder: 5 Prior period
+		lineageTag: 5df6e17b-359a-cee0-7910-6978b5a70d58
+
+	measure 'PPM Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Defect Rate PPM], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: #,0
+		displayFolder: 5 Prior period
+		lineageTag: c9069688-5673-c957-db38-aa089a23d2a0
+
+	measure 'FPY Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([FPY %], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: 0.00%
+		displayFolder: 5 Prior period
+		lineageTag: 96fcd6bc-6eb6-8622-992e-38d6b595d4bf
+
+	measure 'Scrap Rate Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Scrap Rate %], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: 0.00%
+		displayFolder: 5 Prior period
+		lineageTag: b0e4e781-287b-fba7-e947-2d7487e3df83
+
+	measure 'Rework Rate Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Rework Rate %], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: 0.00%
+		displayFolder: 5 Prior period
+		lineageTag: 0b44b42d-5c0b-b61a-e126-0c21535a7527
+
+	measure 'COPQ Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([COPQ], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: €#,0
+		displayFolder: 5 Prior period
+		lineageTag: 62229b0c-a101-2dda-ab91-4fdd489fd65c
+
+	measure 'Scrap Cost Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Scrap Cost], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: €#,0
+		displayFolder: 5 Prior period
+		lineageTag: a5c1817f-ea5a-06cb-ff57-2d5ea99b1b12
+
+	measure 'Rework Cost Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Rework Cost], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: €#,0
+		displayFolder: 5 Prior period
+		lineageTag: a59a4486-4060-ec41-d277-4f9a4c7a4001
+
+	measure 'Complaints Prior' =
+			VAR _s = MIN('Date'[Date])
+			VAR _e = MAX('Date'[Date])
+			VAR _n = INT(_e - _s) + 1
+			VAR _ps = _s - _n
+			VAR _pe = _s - 1
+			VAR _first = CALCULATE(MIN('Date'[Date]), ALL('Date'))
+			RETURN
+			    IF(
+			        _ps < _first,
+			        BLANK(),
+			        CALCULATE([Customer Complaints], REMOVEFILTERS('Date'), 'Date'[Date] >= _ps && 'Date'[Date] <= _pe)
+			    )
+		formatString: #,0
+		displayFolder: 5 Prior period
+		lineageTag: ddb6b2d3-caf9-d2ba-9a18-7db5877ab035
+
+	measure 'PPM Change %' = DIVIDE([Defect Rate PPM] - [PPM Prior], [PPM Prior])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Prior period
+		lineageTag: a4477301-d202-4d2f-ea84-1f6b2c24a0b0
+
+	measure 'Produced Note' =
+			VAR _c = [Produced]
+			VAR _p = [Produced Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: acc6d944-f757-79c3-981e-4e4d68527001
+
+	measure 'Defects Note' = FORMAT([Defect Occurrences], "#,0") & " occurrences  ·  " & [Defects Delta]
+		displayFolder: 6 Card notes
+		lineageTag: a0ba2ebc-ade2-0fe2-9683-e4c418747aec
+
+	measure 'Defects Delta' =
+			VAR _c = [Defective Units]
+			VAR _p = [Defective Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: 70a8ee89-bb3a-fe0f-de41-a0398c72bf8b
+
+	measure 'PPM Note' = "Target " & FORMAT([Target PPM], "#,0") & "  ·  " & [PPM Delta]
+		displayFolder: 6 Card notes
+		lineageTag: ca4a1f16-bfac-97fe-d226-3789397d7330
+
+	measure 'PPM Delta' =
+			VAR _c = [Defect Rate PPM]
+			VAR _p = [PPM Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: a5bddcba-4565-b297-f19c-b9643ef245a9
+
+	measure 'Scrap Note' = "Target " & FORMAT([Target Scrap %], "0.00%") & "  ·  " & FORMAT([Scrap Units], "#,0") & " units"
+		displayFolder: 6 Card notes
+		lineageTag: 51a7a0a2-7a63-4c2c-a098-161a98f8fc10
+
+	measure 'Rework Note' = "Target " & FORMAT([Target Rework %], "0.00%") & "  ·  " & FORMAT([Rework Units], "#,0") & " units"
+		displayFolder: 6 Card notes
+		lineageTag: 5fb8149d-2cec-1977-0eec-117119a6e349
+
+	measure 'FPY Note' = "Target " & FORMAT([Target FPY %], "0.00%") & "  ·  " & FORMAT([Passed Units], "#,0") & " passed"
+		displayFolder: 6 Card notes
+		lineageTag: 8e780151-00b4-b304-9ebd-d2e21acf4559
+
+	measure 'COPQ Note' = FORMAT([COPQ per Unit], "€0.00") & " / unit (target " & FORMAT([Target COPQ per Unit], "€0.00") & ")"
+		displayFolder: 6 Card notes
+		lineageTag: d59ae1ad-b4c1-f7e9-ab18-ee69d6341c4e
+
+	measure 'COPQ Delta' =
+			VAR _c = [COPQ]
+			VAR _p = [COPQ Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: f4da82f5-986a-6179-72d8-ba6d91de765a
+
+	measure 'Complaints Note' = FORMAT([Customer PPM], "#,0") & " customer PPM  ·  " & IF(ABS([External Cost]) >= 1000000, "€" & FORMAT([External Cost] / 1000000, "#,0.00") & "M", IF(ABS([External Cost]) >= 1000, "€" & FORMAT([External Cost] / 1000, "#,0.0") & "k", "€" & FORMAT([External Cost], "#,0")))
+		displayFolder: 6 Card notes
+		lineageTag: e167abc4-1e26-fb7f-7e3e-663c780aaa12
+
+	measure 'Scrap Cost Note' =
+			VAR _c = [Scrap Cost]
+			VAR _p = [Scrap Cost Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: eb18016b-6778-ca89-f3af-42c14167644b
+
+	measure 'Rework Cost Note' =
+			VAR _c = [Rework Cost]
+			VAR _p = [Rework Cost Prior]
+			VAR _d = DIVIDE(_c - _p, _p)
+			RETURN
+			    IF(ISBLANK(_p) || ISBLANK(_c), "No prior period", IF(_d >= 0, "▲ ", "▼ ") & FORMAT(ABS(_d), "0.0%") & " vs prior period")
+		displayFolder: 6 Card notes
+		lineageTag: aa43dbb0-0119-b468-6f41-9642f1ccb1f8
+
+	measure 'Critical Note' = FORMAT([Attention Lines], "0") & " need attention  ·  " & FORMAT([On Target Lines], "0") & " on target"
+		displayFolder: 6 Card notes
+		lineageTag: 8e377283-4647-7d8a-e1c5-f453baf656f7
+
+	measure 'Open CA Note' = FORMAT([Overdue CAs], "0") & " overdue  ·  " & FORMAT([Open 8D], "0") & " open 8D"
+		displayFolder: 6 Card notes
+		lineageTag: f8b541d7-84eb-e225-c355-0df29a55d4d4
+
+	measure 'As Of Date' = MAX('Date'[Date])
+		formatString: dd mmm yyyy
+		displayFolder: 7 Quality management
+		lineageTag: 71265ecc-d249-283e-ac45-84006fd05ec6
+
+	/// Corrective actions not closed at the end of the selected period (includes overdue)
+	measure 'Open CAs' =
+			VAR _a = [As Of Date]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            CorrectiveActions,
+			            CorrectiveActions[Opened] <= _a
+			                && (ISBLANK(CorrectiveActions[Closed]) || CorrectiveActions[Closed] > _a)
+			        )
+			    ) + 0
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: ea962db1-e981-6b57-76b5-0d2776a501b9
+
+	measure 'Overdue CAs' =
+			VAR _a = [As Of Date]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            CorrectiveActions,
+			            CorrectiveActions[Opened] <= _a
+			                && (ISBLANK(CorrectiveActions[Closed]) || CorrectiveActions[Closed] > _a)
+			                && CorrectiveActions[Due Date] < _a
+			        )
+			    ) + 0
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: c40b185a-c5ec-fb1c-2c39-8eec95078221
+
+	measure 'Open 8D' =
+			VAR _a = [As Of Date]
+			RETURN
+			    COUNTROWS(
+			        FILTER(EightD, EightD[Opened] <= _a && (ISBLANK(EightD[Closed]) || EightD[Closed] > _a))
+			    ) + 0
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: fc770eee-c056-f2f4-02d2-bf09f99eec8c
+
+	measure 'CA State' =
+			VAR _a = [As Of Date]
+			VAR _o = MAX(CorrectiveActions[Opened])
+			VAR _c = MAX(CorrectiveActions[Closed])
+			VAR _d = MAX(CorrectiveActions[Due Date])
+			RETURN
+			    IF(
+			        HASONEVALUE(CorrectiveActions[CA ID]) && _o <= _a,
+			        IF(NOT ISBLANK(_c) && _c <= _a, "Closed", IF(_d < _a, "Overdue", "Open"))
+			    )
+		displayFolder: 7 Quality management
+		lineageTag: a1e5bbba-721e-7ba1-9d7f-cb21492b447f
+
+	measure 'CA State Color' = SWITCH([CA State], "Overdue", "#EB6263", "Open", "#FBB315", "Closed", "#53C556", "#A3A3AD")
+		displayFolder: 7 Quality management
+		lineageTag: 87cf2a87-e052-a306-2cd9-d182311616c0
+
+	/// Open/overdue actions plus actions closed inside the selected period
+	measure 'CA Visible' =
+			VAR _st = [CA State]
+			RETURN
+			    IF(
+			        _st = "Open" || _st = "Overdue" || (_st = "Closed" && MAX(CorrectiveActions[Closed]) >= MIN('Date'[Date])),
+			        1
+			    )
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: 1836c479-dc03-e7b2-b517-cf22a884b761
+
+	measure 'Days Overdue' = IF([CA State] = "Overdue", INT([As Of Date] - MAX(CorrectiveActions[Due Date])))
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: 58de3fb2-a01e-985d-a1d4-fc289713032d
+
+	measure '8D Step' =
+			VAR _a = [As Of Date]
+			VAR _o = MAX(EightD[Opened])
+			VAR _c = MAX(EightD[Closed])
+			VAR _p = MAX(EightD[Planned Days])
+			VAR _step = MIN(8, 1 + INT(DIVIDE(INT(_a - _o), _p) * 8))
+			RETURN
+			    IF(
+			        HASONEVALUE(EightD[8D ID]) && _o <= _a,
+			        IF(NOT ISBLANK(_c) && _c <= _a, "Closed", "D" & MAX(1, _step))
+			    )
+		displayFolder: 7 Quality management
+		lineageTag: 345210cf-b462-262d-bb45-888e2cb443b7
+
+	/// Issue recurring at >= 90 % of its pre-action rate after its corrective action was closed (closed >= 14 days before period end, >= 8 post-closure occurrences)
+	measure 'Is Repeat Issue' =
+			VAR _a = [As Of Date]
+			VAR _rs = MIN('Date'[Date])
+			VAR _line = SELECTEDVALUE(Issue[LineID])
+			VAR _cands =
+			    FILTER(
+			        CorrectiveActions,
+			        CorrectiveActions[Source] <> "Customer complaint"
+			            && NOT ISBLANK(CorrectiveActions[Closed])
+			            && CorrectiveActions[Closed] <= _a - 14
+			            && CorrectiveActions[PreProduced] > 0
+			            && CorrectiveActions[PreOccurrences] >= 5
+			    )
+			VAR _last = TOPN(1, _cands, CorrectiveActions[Opened], DESC, CorrectiveActions[CA ID], DESC)
+			VAR _closed = MAXX(_last, CorrectiveActions[Closed])
+			VAR _preRate = MAXX(_last, DIVIDE(CorrectiveActions[PreOccurrences], CorrectiveActions[PreProduced]))
+			VAR _postStart = MAX(_closed + 1, _rs)
+			VAR _postOcc =
+			    CALCULATE(
+			        SUM(DefectDetail[Occurrences]),
+			        REMOVEFILTERS('Date'),
+			        REMOVEFILTERS(Shift),
+			        'Date'[Date] >= _postStart && 'Date'[Date] <= _a
+			    )
+			VAR _postProd =
+			    CALCULATE(
+			        SUM(Production[Produced]),
+			        REMOVEFILTERS('Date'),
+			        REMOVEFILTERS(Shift),
+			        REMOVEFILTERS(Line),
+			        Line[LineID] = _line,
+			        'Date'[Date] >= _postStart && 'Date'[Date] <= _a
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE(Issue[Issue Code]),
+			        IF(
+			            NOT ISEMPTY(_last) && _postProd > 0 && _postOcc >= 8
+			                && DIVIDE(DIVIDE(_postOcc, _postProd), _preRate) >= 0.9,
+			            1,
+			            0
+			        )
+			    )
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: 509ecf91-cf73-8f36-f9d5-7bac54a2ac5a
+
+	measure 'Repeat Defects' = SUMX(VALUES(Issue[Issue Code]), [Is Repeat Issue]) + 0
+		formatString: 0
+		displayFolder: 7 Quality management
+		lineageTag: 04f0c569-f2e1-da59-d4cf-e27f6193f1c1
+
+	measure 'Supplier Share %' = DIVIDE(CALCULATE([Defect Occurrences], KEEPFILTERS(NOT ISBLANK(Issue[Supplier]))), [Defect Occurrences]) + 0
+		formatString: 0.0%
+		displayFolder: 7 Quality management
+		lineageTag: ff5e46f9-a611-a926-6b6e-bf1b75dafb22
+
+	measure 'Supplier Note' = FORMAT(CALCULATE([Defect Occurrences], KEEPFILTERS(NOT ISBLANK(Issue[Supplier]))), "#,0") & " supplier-related occurrences"
+		displayFolder: 7 Quality management
+		lineageTag: dd65d4ee-d100-8d5c-3e01-6afb34543980
+
+	measure 'Repeat Note' = "Recurred after CA closure"
+		displayFolder: 7 Quality management
+		lineageTag: 1048d295-3e0a-e08b-5a43-d54ae1c83f90
+
+	measure 'Occurrence Share %' = DIVIDE([Defect Occurrences], CALCULATE([Defect Occurrences], ALLSELECTED(Issue)))
+		formatString: 0.0%
+		displayFolder: 7 Quality management
+		lineageTag: 82735aab-9072-f661-f3b5-2999893de0b0
+
+	/// Share of production days on which the issue occurred
+	measure 'Presence %' =
+			DIVIDE(
+			    CALCULATE(DISTINCTCOUNT(DefectDetail[Date])),
+			    CALCULATE(DISTINCTCOUNT(Production[Date]), REMOVEFILTERS(Issue))
+			)
+		formatString: 0%
+		displayFolder: 7 Quality management
+		lineageTag: 5e0baaa4-c4ee-91ed-635f-3aebcb3090d4
+
+	measure 'Issue Flags' =
+			IF(
+			    HASONEVALUE(Issue[Issue Code]),
+			    TRIM(IF([Is Repeat Issue] = 1, "↻ Repeat  ") & IF(NOT ISBLANK(SELECTEDVALUE(Issue[Supplier])), "⚑ " & SELECTEDVALUE(Issue[Supplier])))
+			)
+		displayFolder: 7 Quality management
+		lineageTag: e04cd227-d849-8629-5be7-c9aab54c364a
+
+	measure 'Internal Failure Cost' = [Scrap Cost] + [Rework Cost]
+		formatString: €#,0
+		displayFolder: 7 Quality management
+		lineageTag: 31fb5eb4-6e2a-8eb6-99c7-1e51d801ae9f
+
+	measure 'External Share %' = DIVIDE([External Cost], [COPQ])
+		formatString: 0.0%
+		displayFolder: 7 Quality management
+		lineageTag: af6e66c3-0744-cb5d-5f34-5575a21bbee0
+
+	measure 'External Note' = IF(ABS([External Cost]) >= 1000000, "€" & FORMAT([External Cost] / 1000000, "#,0.00") & "M", IF(ABS([External Cost]) >= 1000, "€" & FORMAT([External Cost] / 1000, "#,0.0") & "k", "€" & FORMAT([External Cost], "#,0"))) & " external  ·  " & FORMAT([External Share %], "0.0%") & " of COPQ"
+		displayFolder: 7 Quality management
+		lineageTag: 0f54e3f0-c592-0f15-4411-720008b35729
+
+	/// Mean actual/target ratio of PPM, scrap, rework and COPQ per unit. 1.00 = on target; lower is better.
+	measure 'Performance Index' = IF([Produced] > 0, ([PPM Ratio] + [Scrap Ratio] + [Rework Ratio] + [COPQ Ratio]) / 4)
+		formatString: 0.00
+		displayFolder: 8 Comparison
+		lineageTag: ba7c231f-bfbd-f7eb-3b33-10fb9f94498f
+
+	measure 'Attention Score' =
+			VAR _pr = [PPM Ratio]
+			VAR _sr = [Scrap Ratio]
+			VAR _tr = [PPM Change %]
+			RETURN
+			    IF(
+			        [Produced] > 0,
+			        2 * MAX(0, _pr - 1) + 1.5 * MAX(0, _sr - 1)
+			            + IF(NOT ISBLANK(_tr) && _tr > 0.05, 1.2 * _tr, 0)
+			            + 0.2 * [Overdue CAs] + 0.15 * [Customer Complaints] + 0.08 * [Repeat Defects]
+			    )
+		formatString: 0.00
+		displayFolder: 8 Comparison
+		lineageTag: b0a3d4b4-ab24-0154-bd9a-e1a941e8c35a
+
+	measure 'Attention Reasons' =
+			VAR _pr = [PPM Ratio]
+			VAR _sr = [Scrap Ratio]
+			VAR _tr = [PPM Change %]
+			VAR _od = [Overdue CAs]
+			VAR _cc = [Customer Complaints]
+			VAR _rp = [Repeat Defects]
+			VAR _t =
+			    IF(_pr > 1, "PPM " & FORMAT(_pr - 1, "0%") & " over target; ")
+			        & IF(_sr > 1, "scrap " & FORMAT(_sr - 1, "0%") & " over target; ")
+			        & IF(NOT ISBLANK(_tr) && _tr > 0.05, "PPM up " & FORMAT(_tr, "0.0%") & "; ")
+			        & IF(_od > 0, _od & " overdue CA; ")
+			        & IF(_cc > 0, _cc & " complaint" & IF(_cc > 1, "s") & "; ")
+			        & IF(_rp > 0, _rp & " repeat defect" & IF(_rp > 1, "s") & "; ")
+			RETURN
+			    IF(LEN(_t) > 2, LEFT(_t, LEN(_t) - 2), "No open issues")
+		displayFolder: 8 Comparison
+		lineageTag: 677bfc74-5eae-f000-303f-cef8d0929471
+
+	measure 'Best Line' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Performance Index]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], ASC, [@no], ASC)
+			RETURN
+			    MAXX(_b, [@lbl])
+		displayFolder: 8 Comparison
+		lineageTag: 48ecb5f1-1f4e-d65c-1b45-9eef3be7e9cf
+
+	measure 'Best Line Detail' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Performance Index]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], ASC, [@no], ASC)
+			VAR _id = MAXX(_b, Line[LineID])
+			RETURN
+			    CALCULATE("Index " & FORMAT([Performance Index], "0.00") & "  ·  " & [Targets Met] & "/5 targets met", Line[LineID] = _id)
+		displayFolder: 8 Comparison
+		lineageTag: 0f295b86-9a43-119d-54d1-4a105584a0f7
+
+	measure 'Worst Line' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Performance Index]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			RETURN
+			    MAXX(_b, [@lbl])
+		displayFolder: 8 Comparison
+		lineageTag: 2c2fd2bd-28e0-26cb-8b5f-63467557bdc6
+
+	measure 'Worst Line Detail' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Performance Index]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			VAR _id = MAXX(_b, Line[LineID])
+			RETURN
+			    CALCULATE("Index " & FORMAT([Performance Index], "0.00") & "  ·  " & [Targets Met] & "/5 targets met", Line[LineID] = _id)
+		displayFolder: 8 Comparison
+		lineageTag: a04eb0d4-1dbd-c970-c9f0-384cfe46d9ee
+
+	measure 'Highest COPQ Line' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [COPQ]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			RETURN
+			    MAXX(_b, [@lbl])
+		displayFolder: 8 Comparison
+		lineageTag: 0a5bf617-b9b3-49db-8c23-d1263a943376
+
+	measure 'Highest COPQ Line Detail' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [COPQ]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			VAR _id = MAXX(_b, Line[LineID])
+			RETURN
+			    CALCULATE(IF(ABS([COPQ]) >= 1000000, "€" & FORMAT([COPQ] / 1000000, "#,0.00") & "M", IF(ABS([COPQ]) >= 1000, "€" & FORMAT([COPQ] / 1000, "#,0.0") & "k", "€" & FORMAT([COPQ], "#,0"))) & "  ·  " & FORMAT(DIVIDE([COPQ], CALCULATE([COPQ], ALL(Line))), "0%") & " of plant COPQ", Line[LineID] = _id)
+		displayFolder: 8 Comparison
+		lineageTag: a75033b1-b64f-0e5e-22ff-c47e442c4284
+
+	measure 'Highest PPM Line' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Defect Rate PPM]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			RETURN
+			    MAXX(_b, [@lbl])
+		displayFolder: 8 Comparison
+		lineageTag: 56322eb7-291d-ebdd-d406-6549d2e1d0c3
+
+	measure 'Highest PPM Line Detail' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Defect Rate PPM]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			VAR _id = MAXX(_b, Line[LineID])
+			RETURN
+			    CALCULATE(FORMAT([Defect Rate PPM], "#,0") & " PPM vs " & FORMAT([Target PPM], "#,0") & " target", Line[LineID] = _id)
+		displayFolder: 8 Comparison
+		lineageTag: a7e6bf26-1fbe-3af6-c20a-5efafcabebf1
+
+	measure 'Attention Line' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Attention Score]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			RETURN
+			    MAXX(_b, [@lbl])
+		displayFolder: 8 Comparison
+		lineageTag: aa36ab87-28dc-3a4e-b087-809e6fe11fc6
+
+	measure 'Attention Line Detail' =
+			VAR _t = FILTER(ADDCOLUMNS(
+			        VALUES(Line[LineID]),
+			        "@lbl", CALCULATE(MAX(Line[Line Label])),
+			        "@no", CALCULATE(MAX(Line[Line No])),
+			        "@v", [Attention Score]
+			    ), NOT ISBLANK([@v]))
+			VAR _b = TOPN(1, _t, [@v], DESC, [@no], ASC)
+			VAR _id = MAXX(_b, Line[LineID])
+			RETURN
+			    CALCULATE([Attention Reasons], Line[LineID] = _id)
+		displayFolder: 8 Comparison
+		lineageTag: 4880212b-e496-3942-9f85-a3426843bc77
+
+	measure 'Target Actual' =
+			SWITCH(
+			    SELECTEDVALUE(TargetMetric[Key]),
+			    "ppm", FORMAT([Defect Rate PPM], "#,0"),
+			    "fpy", FORMAT([FPY %], "0.00%"),
+			    "scrap", FORMAT([Scrap Rate %], "0.00%"),
+			    "rework", FORMAT([Rework Rate %], "0.00%"),
+			    "copq", FORMAT([COPQ per Unit], "€0.00")
+			)
+		displayFolder: 9 Target table
+		lineageTag: fc087d43-8e35-628a-0da0-f7aa930250b7
+
+	measure 'Target Value' =
+			SWITCH(
+			    SELECTEDVALUE(TargetMetric[Key]),
+			    "ppm", FORMAT([Target PPM], "#,0"),
+			    "fpy", FORMAT([Target FPY %], "0.00%"),
+			    "scrap", FORMAT([Target Scrap %], "0.00%"),
+			    "rework", FORMAT([Target Rework %], "0.00%"),
+			    "copq", FORMAT([Target COPQ per Unit], "€0.00")
+			)
+		displayFolder: 9 Target table
+		lineageTag: 10f950e5-2364-a062-d297-718e511ad2ea
+
+	measure 'Target Met Flag' =
+			SWITCH(
+			    SELECTEDVALUE(TargetMetric[Key]),
+			    "ppm", INT([Defect Rate PPM] <= [Target PPM]),
+			    "fpy", INT([FPY %] >= [Target FPY %]),
+			    "scrap", INT([Scrap Rate %] <= [Target Scrap %]),
+			    "rework", INT([Rework Rate %] <= [Target Rework %]),
+			    "copq", INT([COPQ per Unit] <= [Target COPQ per Unit])
+			)
+		formatString: 0
+		displayFolder: 9 Target table
+		lineageTag: 41617109-036f-f54b-9293-7523f732075c
+
+	measure 'Target Gap' =
+			SWITCH(
+			    SELECTEDVALUE(TargetMetric[Key]),
+			    "ppm", FORMAT([PPM Ratio] - 1, "+0.0%;-0.0%"),
+			    "fpy", FORMAT(([FPY %] - [Target FPY %]) * 100, "+0.00;-0.00") & " pp",
+			    "scrap", FORMAT([Scrap Ratio] - 1, "+0.0%;-0.0%"),
+			    "rework", FORMAT([Rework Ratio] - 1, "+0.0%;-0.0%"),
+			    "copq", FORMAT([COPQ Ratio] - 1, "+0.0%;-0.0%")
+			)
+		displayFolder: 9 Target table
+		lineageTag: 02fd2f8a-5c50-68a1-69ff-91726a2a6840
+
+	measure 'Target Met Icon' = IF([Produced] > 0, IF([Target Met Flag] = 1, "✓  Met", "✕  Missed"))
+		displayFolder: 9 Target table
+		lineageTag: ea1aae54-17e0-cf49-e765-f1fede8fe7fb
+
+	measure 'Target Met Color' = IF([Target Met Flag] = 1, "#53C556", "#EB6263")
+		displayFolder: 9 Target table
+		lineageTag: 195f91b8-9316-1edb-8fa8-d19696ec35a1
+
+	/// Rule-based management insight for the InsightSlot row (ranked by severity)
+	measure 'Insight Text' =
+			IF(
+			    [Produced] > 0 && HASONEVALUE(InsightSlot[Slot]),
+			    VAR _L =
+				    ADDCOLUMNS(
+				        VALUES(Line[LineID]),
+				        "@nm", CALCULATE(MAX(Line[Line Insight Name])),
+				        "@sh", CALCULATE(MAX(Line[Line Short])),
+				        "@no", CALCULATE(MAX(Line[Line No])),
+				        "@scrap", [Scrap Cost],
+				        "@ppm", [Defect Rate PPM],
+				        "@tppm", [Target PPM],
+				        "@fpy", [FPY %],
+				        "@tfpy", [Target FPY %],
+				        "@trend", [PPM Change %],
+				        "@copq", [COPQ],
+				        "@od", [Overdue CAs],
+				        "@cc", [Customer Complaints],
+				        "@rep", [Repeat Defects]
+				    )
+				VAR _pScrap = [Scrap Cost]
+				VAR _pCopq = [COPQ]
+				VAR _pOcc = [Defect Occurrences]
+				VAR _pCC = [Customer Complaints]
+				-- 1 scrap-cost concentration
+				VAR _t1 = TOPN(1, _L, [@scrap], DESC, [@no], ASC)
+				VAR _v1 = MAXX(_t1, [@scrap])
+				VAR _sh1 = DIVIDE(_v1, _pScrap)
+				VAR _s1 = IF(_sh1 > 0.25, "critical", "warning")
+				VAR _x1 = MAXX(_t1, [@nm]) & " accounts for the highest share of total scrap cost: " & FORMAT(_sh1, "0.0%") & " (" & IF(ABS(_v1) >= 1000000, "€" & FORMAT(_v1 / 1000000, "#,0.00") & "M", IF(ABS(_v1) >= 1000, "€" & FORMAT(_v1 / 1000, "#,0.0") & "k", "€" & FORMAT(_v1, "#,0"))) & " of " & IF(ABS(_pScrap) >= 1000000, "€" & FORMAT(_pScrap / 1000000, "#,0.00") & "M", IF(ABS(_pScrap) >= 1000, "€" & FORMAT(_pScrap / 1000, "#,0.0") & "k", "€" & FORMAT(_pScrap, "#,0"))) & ")."
+				-- 2 highest defect rate
+				VAR _t2 = TOPN(1, _L, [@ppm], DESC, [@no], ASC)
+				VAR _r2 = DIVIDE(MAXX(_t2, [@ppm]), MAXX(_t2, [@tppm]))
+				VAR _s2 = IF(_r2 > 1.25, "critical", IF(_r2 > 1, "warning", "info"))
+				VAR _x2 = MAXX(_t2, [@nm]) & " has the highest defect rate at " & FORMAT(MAXX(_t2, [@ppm]), "#,0") & " PPM — "
+				    & IF(_r2 > 1, FORMAT(_r2 - 1, "0.0%") & " above", FORMAT(1 - _r2, "0.0%") & " below") & " its " & FORMAT(MAXX(_t2, [@tppm]), "#,0") & " PPM target."
+				-- 3 lowest FPY
+				VAR _t3 = TOPN(1, _L, [@fpy], ASC, [@no], ASC)
+				VAR _s3 = IF(MAXX(_t3, [@fpy]) < MAXX(_t3, [@tfpy]), "warning", "info")
+				VAR _x3 = MAXX(_t3, [@nm]) & " has the lowest first-pass yield at " & FORMAT(MAXX(_t3, [@fpy]), "0.00%") & " (target " & FORMAT(MAXX(_t3, [@tfpy]), "0.00%") & ")."
+				-- 4 largest defect category
+				VAR _C = ADDCOLUMNS(VALUES(Category[CategoryID]), "@lbl", CALCULATE(MAX(Category[Category])), "@so", CALCULATE(MAX(Category[Sort Order])), "@o", [Defect Occurrences])
+				VAR _t4 = TOPN(1, _C, [@o], DESC, [@so], ASC)
+				VAR _cat = MAXX(_t4, Category[CategoryID])
+				VAR _CL = ADDCOLUMNS(VALUES(Line[LineID]), "@nm", CALCULATE(MAX(Line[Line Insight Name])), "@no", CALCULATE(MAX(Line[Line No])), "@o", CALCULATE([Defect Occurrences], Category[CategoryID] = _cat))
+				VAR _t4l = TOPN(1, _CL, [@o], DESC, [@no], ASC)
+				VAR _s4 = "info"
+				VAR _x4 = MAXX(_t4, [@lbl]) & " represent the largest category of internal quality failures: " & FORMAT(DIVIDE(MAXX(_t4, [@o]), _pOcc), "0.0%") & " of " & FORMAT(_pOcc, "#,0") & " defect occurrences, led by " & MAXX(_t4l, [@nm]) & "."
+				-- 5 lines below FPY target
+				VAR _B = FILTER(_L, [@fpy] < [@tfpy])
+				VAR _nb = COUNTROWS(_B) + 0
+				VAR _s5 = IF(_nb >= 3, "critical", IF(_nb > 0, "warning", "positive"))
+				VAR _x5 =
+				    IF(
+				        _nb = 0,
+				        "All ten production lines are meeting their first-pass-yield targets.",
+				        IF(_nb = 1, "One production line is", SWITCH(_nb, 2, "Two", 3, "Three", 4, "Four", 5, "Five", 6, "Six", 7, "Seven", 8, "Eight", 9, "Nine", 10, "Ten") & " production lines are")
+				            & " currently below FPY target: " & CONCATENATEX(_B, [@sh], ", ", [@no], ASC) & "."
+				    )
+				-- 6 strongest deterioration / improvement vs prior period
+				VAR _W = FILTER(_L, NOT ISBLANK([@trend]))
+				VAR _t6 = TOPN(1, _W, [@trend], DESC, [@no], ASC)
+				VAR _v6 = MAXX(_t6, [@trend])
+				VAR _s6 = IF(_v6 > 0.2, "critical", "warning")
+				VAR _x6 = IF(_v6 > 0.05, MAXX(_t6, [@nm]) & " shows the strongest deterioration: defect rate up " & FORMAT(_v6, "0.0%") & " versus the previous period of equal length.")
+				VAR _t7 = TOPN(1, _W, [@trend], ASC, [@no], ASC)
+				VAR _v7 = MAXX(_t7, [@trend])
+				VAR _s7 = "positive"
+				VAR _x7 = IF(_v7 < -0.05, MAXX(_t7, [@nm]) & " is the most improved line: defect rate down " & FORMAT(-_v7, "0.0%") & " versus the previous period.")
+				-- 8 COPQ Pareto
+				VAR _t8 = TOPN(3, _L, [@copq], DESC, [@no], ASC)
+				VAR _s8 = "info"
+				VAR _x8 = "Three lines (" & CONCATENATEX(_t8, [@sh], ", ", [@copq], DESC) & ") generate " & FORMAT(DIVIDE(SUMX(_t8, [@copq]), _pCopq), "0.0%") & " of plant COPQ (" & IF(ABS(_pCopq) >= 1000000, "€" & FORMAT(_pCopq / 1000000, "#,0.00") & "M", IF(ABS(_pCopq) >= 1000, "€" & FORMAT(_pCopq / 1000, "#,0.0") & "k", "€" & FORMAT(_pCopq, "#,0"))) & "); prioritise cost-reduction projects there."
+				-- 9 overdue corrective actions
+				VAR _od = SUMX(_L, [@od])
+				VAR _t9 = TOPN(1, _L, [@od], DESC, [@no], ASC)
+				VAR _s9 = IF(_od = 0, "positive", IF(_od >= 5, "critical", "warning"))
+				VAR _x9 =
+				    IF(
+				        _od = 0,
+				        "No corrective actions are overdue at the end of the selected period.",
+				        _od & IF(_od > 1, " corrective actions are", " corrective action is") & " overdue plant-wide; " & MAXX(_t9, [@nm]) & " holds the most (" & MAXX(_t9, [@od]) & ")."
+				    )
+				-- 10 supplier quality
+				VAR _S = FILTER(ADDCOLUMNS(FILTER(VALUES(Issue[Supplier]), NOT ISBLANK(Issue[Supplier])), "@o", [Defect Occurrences]), [@o] > 0)
+				VAR _t10 = TOPN(1, _S, [@o], DESC, Issue[Supplier], ASC)
+				VAR _sup = DIVIDE(SUMX(_S, [@o]), _pOcc)
+				VAR _s10 = IF(_sup > 0.12, "warning", "info")
+				VAR _x10 = IF(NOT ISEMPTY(_S), "Supplier-related defects account for " & FORMAT(_sup, "0.0%") & " of internal defect occurrences; " & MAXX(_t10, Issue[Supplier]) & " is the largest contributor (" & FORMAT(MAXX(_t10, [@o]), "#,0") & " occurrences).")
+				-- 11 external failures
+				VAR _t11 = TOPN(1, _L, [@cc], DESC, [@no], ASC)
+				VAR _s11 = IF(_pCC = 0, "positive", IF(_pCC > 10, "warning", "info"))
+				VAR _x11 =
+				    IF(
+				        _pCC = 0,
+				        "No customer complaints were received in the selected period.",
+				        _pCC & " customer complaint" & IF(_pCC > 1, "s") & " (" & FORMAT([Complaint Qty], "#,0") & " parts, " & FORMAT([Customer PPM], "#,0") & " customer PPM) cost " & IF(ABS([External Cost]) >= 1000000, "€" & FORMAT([External Cost] / 1000000, "#,0.00") & "M", IF(ABS([External Cost]) >= 1000, "€" & FORMAT([External Cost] / 1000, "#,0.0") & "k", "€" & FORMAT([External Cost], "#,0")))
+				            & "; " & MAXX(_t11, [@nm]) & " has the most (" & MAXX(_t11, [@cc]) & ")."
+				    )
+				-- 12 repeat defects
+				VAR _rep = SUMX(_L, [@rep])
+				VAR _t12 = TOPN(1, _L, [@rep], DESC, [@no], ASC)
+				VAR _s12 = "warning"
+				VAR _x12 = IF(_rep > 0, _rep & " defect" & IF(_rep > 1, "s have", " has") & " recurred after corrective-action closure (failed effectiveness check); " & MAXX(_t12, [@nm]) & " leads with " & MAXX(_t12, [@rep]) & ".")
+				-- 13 top single issue
+				VAR _I = FILTER(ADDCOLUMNS(VALUES(Issue[Issue Code]), "@o", [Defect Occurrences]), [@o] > 0)
+				VAR _t13 = TOPN(1, _I, [@o], DESC, Issue[Issue Code], ASC)
+				VAR _ic = MAXX(_t13, Issue[Issue Code])
+				VAR _s13 = "info"
+				VAR _x13 =
+				    IF(
+				        NOT ISEMPTY(_I),
+				        "Top recurring issue plant-wide: “" & CALCULATE(MAX(Issue[Description]), Issue[Issue Code] = _ic) & "” on Line " & MID(_ic, 2, 2)
+				            & " (" & FORMAT(MAXX(_t13, [@o]), "#,0") & " occurrences, " & LOWER(MAXX(FILTER(ALL(Issue), Issue[Issue Code] = _ic), RELATED(Category[Category]))) & ")."
+				    )
+				VAR _All =
+				    UNION(
+				        ROW("i", 1, "s", _s1, "x", _x1), ROW("i", 2, "s", _s2, "x", _x2), ROW("i", 3, "s", _s3, "x", _x3),
+				        ROW("i", 4, "s", _s4, "x", _x4), ROW("i", 5, "s", _s5, "x", _x5), ROW("i", 6, "s", _s6, "x", _x6),
+				        ROW("i", 7, "s", _s7, "x", _x7), ROW("i", 8, "s", _s8, "x", _x8), ROW("i", 9, "s", _s9, "x", _x9),
+				        ROW("i", 10, "s", _s10, "x", _x10), ROW("i", 11, "s", _s11, "x", _x11), ROW("i", 12, "s", _s12, "x", _x12),
+				        ROW("i", 13, "s", _s13, "x", _x13)
+				    )
+				VAR _F = ADDCOLUMNS(FILTER(_All, LEN([x]) > 0), "k", SWITCH([s], "critical", 0, "warning", 1, "info", 2, 3) * 100 + [i])
+				VAR _R = ADDCOLUMNS(_F, "rk", RANKX(_F, [k], , ASC))
+				VAR _slot = SELECTEDVALUE(InsightSlot[Slot])
+				VAR _row = FILTER(_R, [rk] = _slot)
+			    RETURN
+			        MAXX(_row, [x])
+			)
+		displayFolder: 10 Insights
+		lineageTag: ec84472e-684b-b2ef-4e6e-b193796417cb
+
+	measure 'Insight Severity' =
+			IF(
+			    [Produced] > 0 && HASONEVALUE(InsightSlot[Slot]),
+			    VAR _L =
+				    ADDCOLUMNS(
+				        VALUES(Line[LineID]),
+				        "@nm", CALCULATE(MAX(Line[Line Insight Name])),
+				        "@sh", CALCULATE(MAX(Line[Line Short])),
+				        "@no", CALCULATE(MAX(Line[Line No])),
+				        "@scrap", [Scrap Cost],
+				        "@ppm", [Defect Rate PPM],
+				        "@tppm", [Target PPM],
+				        "@fpy", [FPY %],
+				        "@tfpy", [Target FPY %],
+				        "@trend", [PPM Change %],
+				        "@copq", [COPQ],
+				        "@od", [Overdue CAs],
+				        "@cc", [Customer Complaints],
+				        "@rep", [Repeat Defects]
+				    )
+				VAR _pScrap = [Scrap Cost]
+				VAR _pCopq = [COPQ]
+				VAR _pOcc = [Defect Occurrences]
+				VAR _pCC = [Customer Complaints]
+				-- 1 scrap-cost concentration
+				VAR _t1 = TOPN(1, _L, [@scrap], DESC, [@no], ASC)
+				VAR _v1 = MAXX(_t1, [@scrap])
+				VAR _sh1 = DIVIDE(_v1, _pScrap)
+				VAR _s1 = IF(_sh1 > 0.25, "critical", "warning")
+				VAR _x1 = MAXX(_t1, [@nm]) & " accounts for the highest share of total scrap cost: " & FORMAT(_sh1, "0.0%") & " (" & IF(ABS(_v1) >= 1000000, "€" & FORMAT(_v1 / 1000000, "#,0.00") & "M", IF(ABS(_v1) >= 1000, "€" & FORMAT(_v1 / 1000, "#,0.0") & "k", "€" & FORMAT(_v1, "#,0"))) & " of " & IF(ABS(_pScrap) >= 1000000, "€" & FORMAT(_pScrap / 1000000, "#,0.00") & "M", IF(ABS(_pScrap) >= 1000, "€" & FORMAT(_pScrap / 1000, "#,0.0") & "k", "€" & FORMAT(_pScrap, "#,0"))) & ")."
+				-- 2 highest defect rate
+				VAR _t2 = TOPN(1, _L, [@ppm], DESC, [@no], ASC)
+				VAR _r2 = DIVIDE(MAXX(_t2, [@ppm]), MAXX(_t2, [@tppm]))
+				VAR _s2 = IF(_r2 > 1.25, "critical", IF(_r2 > 1, "warning", "info"))
+				VAR _x2 = MAXX(_t2, [@nm]) & " has the highest defect rate at " & FORMAT(MAXX(_t2, [@ppm]), "#,0") & " PPM — "
+				    & IF(_r2 > 1, FORMAT(_r2 - 1, "0.0%") & " above", FORMAT(1 - _r2, "0.0%") & " below") & " its " & FORMAT(MAXX(_t2, [@tppm]), "#,0") & " PPM target."
+				-- 3 lowest FPY
+				VAR _t3 = TOPN(1, _L, [@fpy], ASC, [@no], ASC)
+				VAR _s3 = IF(MAXX(_t3, [@fpy]) < MAXX(_t3, [@tfpy]), "warning", "info")
+				VAR _x3 = MAXX(_t3, [@nm]) & " has the lowest first-pass yield at " & FORMAT(MAXX(_t3, [@fpy]), "0.00%") & " (target " & FORMAT(MAXX(_t3, [@tfpy]), "0.00%") & ")."
+				-- 4 largest defect category
+				VAR _C = ADDCOLUMNS(VALUES(Category[CategoryID]), "@lbl", CALCULATE(MAX(Category[Category])), "@so", CALCULATE(MAX(Category[Sort Order])), "@o", [Defect Occurrences])
+				VAR _t4 = TOPN(1, _C, [@o], DESC, [@so], ASC)
+				VAR _cat = MAXX(_t4, Category[CategoryID])
+				VAR _CL = ADDCOLUMNS(VALUES(Line[LineID]), "@nm", CALCULATE(MAX(Line[Line Insight Name])), "@no", CALCULATE(MAX(Line[Line No])), "@o", CALCULATE([Defect Occurrences], Category[CategoryID] = _cat))
+				VAR _t4l = TOPN(1, _CL, [@o], DESC, [@no], ASC)
+				VAR _s4 = "info"
+				VAR _x4 = MAXX(_t4, [@lbl]) & " represent the largest category of internal quality failures: " & FORMAT(DIVIDE(MAXX(_t4, [@o]), _pOcc), "0.0%") & " of " & FORMAT(_pOcc, "#,0") & " defect occurrences, led by " & MAXX(_t4l, [@nm]) & "."
+				-- 5 lines below FPY target
+				VAR _B = FILTER(_L, [@fpy] < [@tfpy])
+				VAR _nb = COUNTROWS(_B) + 0
+				VAR _s5 = IF(_nb >= 3, "critical", IF(_nb > 0, "warning", "positive"))
+				VAR _x5 =
+				    IF(
+				        _nb = 0,
+				        "All ten production lines are meeting their first-pass-yield targets.",
+				        IF(_nb = 1, "One production line is", SWITCH(_nb, 2, "Two", 3, "Three", 4, "Four", 5, "Five", 6, "Six", 7, "Seven", 8, "Eight", 9, "Nine", 10, "Ten") & " production lines are")
+				            & " currently below FPY target: " & CONCATENATEX(_B, [@sh], ", ", [@no], ASC) & "."
+				    )
+				-- 6 strongest deterioration / improvement vs prior period
+				VAR _W = FILTER(_L, NOT ISBLANK([@trend]))
+				VAR _t6 = TOPN(1, _W, [@trend], DESC, [@no], ASC)
+				VAR _v6 = MAXX(_t6, [@trend])
+				VAR _s6 = IF(_v6 > 0.2, "critical", "warning")
+				VAR _x6 = IF(_v6 > 0.05, MAXX(_t6, [@nm]) & " shows the strongest deterioration: defect rate up " & FORMAT(_v6, "0.0%") & " versus the previous period of equal length.")
+				VAR _t7 = TOPN(1, _W, [@trend], ASC, [@no], ASC)
+				VAR _v7 = MAXX(_t7, [@trend])
+				VAR _s7 = "positive"
+				VAR _x7 = IF(_v7 < -0.05, MAXX(_t7, [@nm]) & " is the most improved line: defect rate down " & FORMAT(-_v7, "0.0%") & " versus the previous period.")
+				-- 8 COPQ Pareto
+				VAR _t8 = TOPN(3, _L, [@copq], DESC, [@no], ASC)
+				VAR _s8 = "info"
+				VAR _x8 = "Three lines (" & CONCATENATEX(_t8, [@sh], ", ", [@copq], DESC) & ") generate " & FORMAT(DIVIDE(SUMX(_t8, [@copq]), _pCopq), "0.0%") & " of plant COPQ (" & IF(ABS(_pCopq) >= 1000000, "€" & FORMAT(_pCopq / 1000000, "#,0.00") & "M", IF(ABS(_pCopq) >= 1000, "€" & FORMAT(_pCopq / 1000, "#,0.0") & "k", "€" & FORMAT(_pCopq, "#,0"))) & "); prioritise cost-reduction projects there."
+				-- 9 overdue corrective actions
+				VAR _od = SUMX(_L, [@od])
+				VAR _t9 = TOPN(1, _L, [@od], DESC, [@no], ASC)
+				VAR _s9 = IF(_od = 0, "positive", IF(_od >= 5, "critical", "warning"))
+				VAR _x9 =
+				    IF(
+				        _od = 0,
+				        "No corrective actions are overdue at the end of the selected period.",
+				        _od & IF(_od > 1, " corrective actions are", " corrective action is") & " overdue plant-wide; " & MAXX(_t9, [@nm]) & " holds the most (" & MAXX(_t9, [@od]) & ")."
+				    )
+				-- 10 supplier quality
+				VAR _S = FILTER(ADDCOLUMNS(FILTER(VALUES(Issue[Supplier]), NOT ISBLANK(Issue[Supplier])), "@o", [Defect Occurrences]), [@o] > 0)
+				VAR _t10 = TOPN(1, _S, [@o], DESC, Issue[Supplier], ASC)
+				VAR _sup = DIVIDE(SUMX(_S, [@o]), _pOcc)
+				VAR _s10 = IF(_sup > 0.12, "warning", "info")
+				VAR _x10 = IF(NOT ISEMPTY(_S), "Supplier-related defects account for " & FORMAT(_sup, "0.0%") & " of internal defect occurrences; " & MAXX(_t10, Issue[Supplier]) & " is the largest contributor (" & FORMAT(MAXX(_t10, [@o]), "#,0") & " occurrences).")
+				-- 11 external failures
+				VAR _t11 = TOPN(1, _L, [@cc], DESC, [@no], ASC)
+				VAR _s11 = IF(_pCC = 0, "positive", IF(_pCC > 10, "warning", "info"))
+				VAR _x11 =
+				    IF(
+				        _pCC = 0,
+				        "No customer complaints were received in the selected period.",
+				        _pCC & " customer complaint" & IF(_pCC > 1, "s") & " (" & FORMAT([Complaint Qty], "#,0") & " parts, " & FORMAT([Customer PPM], "#,0") & " customer PPM) cost " & IF(ABS([External Cost]) >= 1000000, "€" & FORMAT([External Cost] / 1000000, "#,0.00") & "M", IF(ABS([External Cost]) >= 1000, "€" & FORMAT([External Cost] / 1000, "#,0.0") & "k", "€" & FORMAT([External Cost], "#,0")))
+				            & "; " & MAXX(_t11, [@nm]) & " has the most (" & MAXX(_t11, [@cc]) & ")."
+				    )
+				-- 12 repeat defects
+				VAR _rep = SUMX(_L, [@rep])
+				VAR _t12 = TOPN(1, _L, [@rep], DESC, [@no], ASC)
+				VAR _s12 = "warning"
+				VAR _x12 = IF(_rep > 0, _rep & " defect" & IF(_rep > 1, "s have", " has") & " recurred after corrective-action closure (failed effectiveness check); " & MAXX(_t12, [@nm]) & " leads with " & MAXX(_t12, [@rep]) & ".")
+				-- 13 top single issue
+				VAR _I = FILTER(ADDCOLUMNS(VALUES(Issue[Issue Code]), "@o", [Defect Occurrences]), [@o] > 0)
+				VAR _t13 = TOPN(1, _I, [@o], DESC, Issue[Issue Code], ASC)
+				VAR _ic = MAXX(_t13, Issue[Issue Code])
+				VAR _s13 = "info"
+				VAR _x13 =
+				    IF(
+				        NOT ISEMPTY(_I),
+				        "Top recurring issue plant-wide: “" & CALCULATE(MAX(Issue[Description]), Issue[Issue Code] = _ic) & "” on Line " & MID(_ic, 2, 2)
+				            & " (" & FORMAT(MAXX(_t13, [@o]), "#,0") & " occurrences, " & LOWER(MAXX(FILTER(ALL(Issue), Issue[Issue Code] = _ic), RELATED(Category[Category]))) & ")."
+				    )
+				VAR _All =
+				    UNION(
+				        ROW("i", 1, "s", _s1, "x", _x1), ROW("i", 2, "s", _s2, "x", _x2), ROW("i", 3, "s", _s3, "x", _x3),
+				        ROW("i", 4, "s", _s4, "x", _x4), ROW("i", 5, "s", _s5, "x", _x5), ROW("i", 6, "s", _s6, "x", _x6),
+				        ROW("i", 7, "s", _s7, "x", _x7), ROW("i", 8, "s", _s8, "x", _x8), ROW("i", 9, "s", _s9, "x", _x9),
+				        ROW("i", 10, "s", _s10, "x", _x10), ROW("i", 11, "s", _s11, "x", _x11), ROW("i", 12, "s", _s12, "x", _x12),
+				        ROW("i", 13, "s", _s13, "x", _x13)
+				    )
+				VAR _F = ADDCOLUMNS(FILTER(_All, LEN([x]) > 0), "k", SWITCH([s], "critical", 0, "warning", 1, "info", 2, 3) * 100 + [i])
+				VAR _R = ADDCOLUMNS(_F, "rk", RANKX(_F, [k], , ASC))
+				VAR _slot = SELECTEDVALUE(InsightSlot[Slot])
+				VAR _row = FILTER(_R, [rk] = _slot)
+			    RETURN
+			        UPPER(MAXX(_row, [s]))
+			)
+		displayFolder: 10 Insights
+		lineageTag: ca3ef92f-9a96-8429-e588-d7bb83533394
+
+	measure 'Insight Color' = SWITCH([Insight Severity], "CRITICAL", "#EB6263", "WARNING", "#FBB315", "POSITIVE", "#53C556", "#A78BFA")
+		displayFolder: 10 Insights
+		lineageTag: aa210fba-55d8-f8d1-8407-284e475695e9
+
+	measure 'Insight Badge' = IF(NOT ISBLANK([Insight Severity]), "●  " & [Insight Severity])
+		displayFolder: 10 Insights
+		lineageTag: 342052da-ea01-7d6f-6068-fa4ecac520ab
+
+	annotation PBI_Id = 4c165f8ed70f30a62095d68912ca8ef7

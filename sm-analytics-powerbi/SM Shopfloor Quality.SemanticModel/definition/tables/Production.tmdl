@@ -1,0 +1,116 @@
+table Production
+	lineageTag: 750d476f-7ed3-5a76-7414-6f2ce9a363d4
+
+	column LineID
+		dataType: string
+		isHidden
+		lineageTag: 18e9b480-453a-64b0-fa71-5e559027b97d
+		summarizeBy: none
+		sourceColumn: LineID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: bfdc9285-76a7-6484-1906-027a7d926cfb
+		summarizeBy: none
+		sourceColumn: Date
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: 81432121-c11b-3caf-1147-ad397c2a02a0
+		summarizeBy: none
+		sourceColumn: ShiftID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Produced
+		dataType: int64
+		isHidden
+		lineageTag: 8d96339c-8d46-c792-d9a8-e637d1e47e03
+		summarizeBy: sum
+		sourceColumn: Produced
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Defective
+		dataType: int64
+		isHidden
+		lineageTag: 1e420e41-0e6c-2778-ea27-ca2536486b12
+		summarizeBy: sum
+		sourceColumn: Defective
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Passed
+		dataType: int64
+		isHidden
+		lineageTag: ff4d5f77-56fb-1816-07e7-d1ba9c5df3c1
+		summarizeBy: sum
+		sourceColumn: Passed
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Scrap
+		dataType: int64
+		isHidden
+		lineageTag: 8f53a3db-4bcc-effc-bbb6-af989f212b44
+		summarizeBy: sum
+		sourceColumn: Scrap
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Rework
+		dataType: int64
+		isHidden
+		lineageTag: 311f6615-7d20-1841-ccde-84a62770289b
+		summarizeBy: sum
+		sourceColumn: Rework
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Occurrences
+		dataType: int64
+		isHidden
+		lineageTag: 5f3585cb-29b3-b1cf-b0b7-a58aadf39c87
+		summarizeBy: sum
+		sourceColumn: Occurrences
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ScrapCost
+		dataType: double
+		isHidden
+		lineageTag: 42a0358a-fdf7-eb9c-96ad-410d93e271de
+		summarizeBy: sum
+		sourceColumn: ScrapCost
+	
+		annotation SummarizationSetBy = Automatic
+
+	column ReworkCost
+		dataType: double
+		isHidden
+		lineageTag: 4afcb73c-f25a-d8dd-f7f3-9337e9c0dfe4
+		summarizeBy: sum
+		sourceColumn: ReworkCost
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition Production = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Production.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"LineID", type text}, {"Date", type date}, {"ShiftID", type text}, {"Produced", Int64.Type}, {"Defective", Int64.Type}, {"Passed", Int64.Type}, {"Scrap", Int64.Type}, {"Rework", Int64.Type}, {"Occurrences", Int64.Type}, {"ScrapCost", type number}, {"ReworkCost", type number}}, "en-US"),
+				    Renamed = Typed
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

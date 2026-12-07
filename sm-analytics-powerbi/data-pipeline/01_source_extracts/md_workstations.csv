@@ -1,0 +1,36 @@
+line_type,workstation_code,workstation_name,sequence
+assembly,OP10,Component Loading,1
+assembly,OP20,Press-Fit Station,2
+assembly,OP30,Screwdriving Cell,3
+assembly,OP40,Clip & Connector Assy,4
+assembly,OP50,Vision Inspection,5
+machining,OP10,CNC Turning,1
+machining,OP20,CNC Milling,2
+machining,OP30,Drilling & Tapping,3
+machining,OP40,Deburr & Wash,4
+machining,OP50,CMM Inspection,5
+welding,OP10,Part Loading & Clamping,1
+welding,OP20,Robotic MIG Cell 1,2
+welding,OP30,Robotic MIG Cell 2,3
+welding,OP40,Spot Welding,4
+welding,OP50,Weld Inspection,5
+painting,OP10,Pre-treatment,1
+painting,OP20,E-Coat,2
+painting,OP30,Primer Booth,3
+painting,OP40,Top Coat Booth,4
+painting,OP50,Paint Audit,5
+final,OP10,Marriage Station,1
+final,OP20,Interior Trim,2
+final,OP30,Electrical Harness,3
+final,OP40,Fluids Fill,4
+final,OP50,Final Inspection,5
+testing,OP10,Leak Test,1
+testing,OP20,Electrical EOL Test,2
+testing,OP30,Roller Dyno,3
+testing,OP40,ADAS Calibration,4
+testing,OP50,Audit Station,5
+packaging,OP10,Final Labelling,1
+packaging,OP20,Dunnage Loading,2
+packaging,OP30,Packing,3
+packaging,OP40,Stretch Wrap,4
+packaging,OP50,Shipping Audit,5

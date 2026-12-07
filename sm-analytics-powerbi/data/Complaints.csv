@@ -1,0 +1,56 @@
+ComplaintID,LineID,Date,IssueCode,Customer,Qty,Cost,SupplierRelated,EightDID
+CC-26-0035,L07,2026-06-08,L07-02,Customer C · Aftermarket,26,3776,No,8D-26-001
+CC-26-0001,L01,2026-06-15,L01-06,Customer A · Vehicle Plant North,28,3206,No,8D-26-002
+CC-26-0042,L09,2026-06-15,L09-07,Customer B · Vehicle Plant South,26,5258,No,8D-26-003
+CC-26-0002,L01,2026-06-16,L01-03,Customer A · Vehicle Plant North,8,2202,No,8D-26-004
+CC-26-0015,L03,2026-06-16,L03-07,Customer A · Vehicle Plant North,15,2760,No,8D-26-005
+CC-26-0033,L06,2026-06-16,L06-05,Customer D · Export CKD,4,2188,No,8D-26-006
+CC-26-0032,L06,2026-06-17,L06-03,Customer A · Vehicle Plant North,3,2091,No,8D-26-007
+CC-26-0014,L03,2026-06-18,L03-01,Customer A · Vehicle Plant North,14,2696,No,8D-26-008
+CC-26-0043,L09,2026-07-02,L09-07,Customer C · Aftermarket,13,3529,No,8D-26-009
+CC-26-0016,L03,2026-07-03,L03-01,Customer C · Aftermarket,14,2696,No,8D-26-010
+CC-26-0029,L05,2026-07-03,L05-07,Customer A · Vehicle Plant North,11,3032,No,8D-26-011
+CC-26-0038,L08,2026-07-03,L08-03,Customer D · Export CKD,14,3914,No,8D-26-012
+CC-26-0039,L08,2026-07-04,L08-01,Customer D · Export CKD,20,4820,No,8D-26-013
+CC-26-0044,L09,2026-07-04,L09-07,Customer A · Vehicle Plant North,27,5391,No,8D-26-014
+CC-26-0017,L03,2026-07-09,L03-03,Customer B · Vehicle Plant South,3,1992,No,8D-26-015
+CC-26-0007,L02,2026-07-10,L02-01,Customer A · Vehicle Plant North,14,2469,No,8D-26-016
+CC-26-0008,L02,2026-07-14,L02-01,Customer A · Vehicle Plant North,62,4764,No,8D-26-017
+CC-26-0009,L02,2026-07-20,L02-06,Customer A · Vehicle Plant North,14,2469,No,8D-26-018
+CC-26-0018,L03,2026-07-20,L03-08,Customer C · Aftermarket,7,2248,No,8D-26-019
+CC-26-0050,L10,2026-07-20,L10-04,Customer A · Vehicle Plant North,35,2927,No,8D-26-020
+CC-26-0003,L01,2026-07-21,L01-06,Customer C · Aftermarket,14,2503,No,8D-26-021
+CC-26-0036,L07,2026-07-24,L07-01,Customer B · Vehicle Plant South,32,4232,No,8D-26-022
+CC-26-0040,L08,2026-07-31,L08-03,Customer C · Aftermarket,22,5122,No,8D-26-023
+CC-26-0046,L09,2026-08-03,L09-05,Customer C · Aftermarket,72,11376,No,8D-26-024
+CC-26-0045,L09,2026-08-04,L09-04,Customer D · Export CKD,13,3529,No,8D-26-025
+CC-26-0010,L02,2026-08-05,L02-06,Customer A · Vehicle Plant North,53,4333,No,8D-26-026
+CC-26-0011,L02,2026-08-08,L02-01,Customer A · Vehicle Plant North,16,2565,No,8D-26-027
+CC-26-0019,L03,2026-08-08,L03-05,Customer D · Export CKD,18,2952,No,8D-26-028
+CC-26-0023,L04,2026-08-12,L04-04,Customer B · Vehicle Plant South,23,3175,No,8D-26-029
+CC-26-0041,L08,2026-08-19,L08-02,Customer B · Vehicle Plant South,9,3159,No,8D-26-030
+CC-26-0012,L02,2026-08-20,L02-04,Customer A · Vehicle Plant North,19,2708,No,8D-26-031
+CC-26-0004,L01,2026-08-26,L01-01,Customer A · Vehicle Plant North,14,2503,No,8D-26-032
+CC-26-0037,L07,2026-08-27,L07-07,Customer B · Vehicle Plant South,84,8184,No,8D-26-033
+CC-26-0047,L09,2026-08-28,L09-01,Customer C · Aftermarket,76,11908,No,8D-26-034
+CC-26-0005,L01,2026-08-31,L01-07,Customer C · Aftermarket,19,2754,No,8D-26-035
+CC-26-0051,L10,2026-09-01,L10-01,Customer C · Aftermarket,11,2154,No,8D-26-036
+CC-26-0020,L03,2026-09-18,L03-05,Customer D · Export CKD,18,2952,No,8D-26-037
+CC-26-0052,L10,2026-09-30,L10-06,Customer B · Vehicle Plant South,148,6566,Yes,8D-26-038
+CC-26-0013,L02,2026-10-13,L02-03,Customer D · Export CKD,12,2374,No,8D-26-039
+CC-26-0021,L03,2026-10-13,L03-04,Customer B · Vehicle Plant South,17,2888,No,8D-26-040
+CC-26-0048,L09,2026-10-19,L09-01,Customer B · Vehicle Plant South,10,3130,No,8D-26-041
+CC-26-0025,L04,2026-10-22,L04-05,Customer B · Vehicle Plant South,10,2398,No,8D-26-042
+CC-26-0024,L04,2026-10-23,L04-05,Customer C · Aftermarket,62,5508,No,8D-26-043
+CC-26-0034,L06,2026-10-24,L06-05,Customer C · Aftermarket,21,3837,No,8D-26-044
+CC-26-0026,L04,2026-10-27,L04-01,Customer B · Vehicle Plant South,17,2817,No,8D-26-045
+CC-26-0022,L03,2026-10-28,L03-01,Customer C · Aftermarket,24,3336,No,8D-26-046
+CC-26-0027,L04,2026-10-28,L04-01,Customer B · Vehicle Plant South,13,2577,No,8D-26-047
+CC-26-0053,L10,2026-10-28,L10-03,Customer D · Export CKD,25,2605,No,8D-26-048
+CC-26-0054,L10,2026-10-31,L10-02,Customer B · Vehicle Plant South,73,4151,No,8D-26-049
+CC-26-0028,L04,2026-11-18,L04-04,Customer A · Vehicle Plant North,26,3355,No,8D-26-050
+CC-26-0049,L09,2026-11-24,L09-01,Customer B · Vehicle Plant South,14,3662,No,8D-26-051
+CC-26-0006,L01,2026-11-27,L01-03,Customer A · Vehicle Plant North,29,3256,No,8D-26-052
+CC-26-0031,L05,2026-12-01,L05-01,Customer A · Vehicle Plant North,21,4152,No,8D-26-053
+CC-26-0055,L10,2026-12-03,L10-02,Customer D · Export CKD,11,2154,No,8D-26-054
+CC-26-0030,L05,2026-12-04,L05-01,Customer B · Vehicle Plant South,9,2808,No,8D-26-055

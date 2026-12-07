@@ -1,0 +1,92 @@
+table EightD
+	lineageTag: 56323d47-1544-9315-0954-fdaf4adf9459
+
+	column '8D ID'
+		dataType: string
+		lineageTag: b95eb7a8-3b2a-7f06-654e-9a441968d308
+		summarizeBy: none
+		sourceColumn: 8D ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line ID'
+		dataType: string
+		lineageTag: 7f11484c-ffdf-1c24-98ae-be0dbf1a9b3b
+		summarizeBy: none
+		sourceColumn: Line ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column IssueCode
+		dataType: string
+		isHidden
+		lineageTag: e699aee2-21eb-933c-d668-57ce7f709282
+		summarizeBy: none
+		sourceColumn: IssueCode
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 46e65776-af92-1b21-61b7-456bcf7ef805
+		summarizeBy: none
+		sourceColumn: Source
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Opened
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 1ae91286-84b4-4848-03c0-d62a6ea69d53
+		summarizeBy: none
+		sourceColumn: Opened
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Due
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e19557aa-ca02-29a9-e5ae-f2d042784a02
+		summarizeBy: none
+		sourceColumn: Due
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Closed
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 64036bec-efdd-4178-af0d-5dc7f4844fa0
+		summarizeBy: none
+		sourceColumn: Closed
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Days'
+		dataType: int64
+		lineageTag: 10330996-67cd-23ba-1e2b-d7ffd429981f
+		summarizeBy: none
+		sourceColumn: Planned Days
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complaint ID'
+		dataType: string
+		lineageTag: 8a793483-5c98-badb-4a7a-4a9ea4acb096
+		summarizeBy: none
+		sourceColumn: Complaint ID
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition EightD = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "EightD.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"EightDID", type text}, {"LineID", type text}, {"IssueCode", type text}, {"Source", type text}, {"Opened", type date}, {"Due", type date}, {"Closed", type date}, {"PlannedDays", Int64.Type}, {"ComplaintID", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"EightDID", "8D ID"}, {"LineID", "Line ID"}, {"PlannedDays", "Planned Days"}, {"ComplaintID", "Complaint ID"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

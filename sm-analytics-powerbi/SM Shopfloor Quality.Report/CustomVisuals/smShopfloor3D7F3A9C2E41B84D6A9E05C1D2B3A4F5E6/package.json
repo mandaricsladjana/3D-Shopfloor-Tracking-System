@@ -1,0 +1,17 @@
+{
+		"version": "1.0.1.0",
+		"author": {"name":"SM Analytics","email":"info@example.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/smShopfloor3D7F3A9C2E41B84D6A9E05C1D2B3A4F5E6.pbiviz.json"
+			}
+		],
+		"visual": {"name":"smShopfloor3D","displayName":"SM Shopfloor 3D","guid":"smShopfloor3D7F3A9C2E41B84D6A9E05C1D2B3A4F5E6","visualClassName":"Visual","version":"1.0.1.0","description":"Live, rotatable 3D shopfloor of Plant North. Lines are coloured by quality status from the model; hover for KPIs, click to focus and cross-filter, right-click to drill through.","supportUrl":"https://example.com","gitHubUrl":""},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

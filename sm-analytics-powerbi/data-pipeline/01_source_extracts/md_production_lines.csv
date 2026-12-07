@@ -1,0 +1,11 @@
+line_id,line_no,line_code,area,line_type,product,hall_row,hall_slot,floor_x_m,floor_z_m,marker_map_x,marker_map_y,planned_units_per_shift,scrap_unit_cost_eur,rework_unit_cost_eur
+L01,1,LINE 01,Assembly,assembly,Door module sub-assembly,North,1,-16,-11,0.37684,0.67164,1400,42.00,8.00
+L02,2,LINE 02,Assembly,assembly,Instrument panel module,North,2,-8,-11,0.45237,0.62142,1350,38.00,7.00
+L03,3,LINE 03,Machining,machining,Steering knuckle,North,3,0,-11,0.53521,0.56634,900,65.00,18.00
+L04,4,LINE 04,Machining,machining,Brake caliper housing,North,4,8,-11,0.62649,0.50565,950,58.00,16.00
+L05,5,LINE 05,Welding,welding,Rear subframe,North,5,16,-11,0.72756,0.43845,700,145.00,28.00
+L06,6,LINE 06,Welding,welding,Body side panel,South,1,-16,11,0.31793,0.62651,720,120.00,26.00
+L07,7,LINE 07,Painting,painting,Body top coat,South,2,-8,11,0.39390,0.57193,800,85.00,32.00
+L08,8,LINE 08,Final Assembly,final,Vehicle trim & chassis,South,3,0,11,0.47757,0.51183,560,210.00,24.00
+L09,9,LINE 09,Testing,testing,End-of-line vehicle test,South,4,8,11,0.57017,0.44530,560,180.00,20.00
+L10,10,LINE 10,Packaging,packaging,Service parts & CKD packing,South,5,16,11,0.67321,0.37128,1500,12.00,4.00

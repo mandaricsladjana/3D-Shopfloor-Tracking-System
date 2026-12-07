@@ -1,0 +1,52 @@
+table Category
+	lineageTag: 592146b0-5fe3-95d9-97fa-bbea60e81f0f
+
+	column CategoryID
+		dataType: string
+		isHidden
+		lineageTag: 440670f1-5ae3-8c89-aee5-8dbb67f0db91
+		summarizeBy: none
+		sourceColumn: CategoryID
+	
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 750e1184-78c2-bc35-2ff9-f6a310219807
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: 'Sort Order'
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Short'
+		dataType: string
+		lineageTag: 0fd69647-f895-0822-e446-de7e0cd78dbb
+		summarizeBy: none
+		sourceColumn: Category Short
+		sortByColumn: 'Sort Order'
+	
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		lineageTag: 8aaa43b0-b356-35b1-841a-6a9265c08353
+		summarizeBy: none
+		sourceColumn: Sort Order
+	
+		annotation SummarizationSetBy = Automatic
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Category.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"CategoryID", type text}, {"Category", type text}, {"CategoryShort", type text}, {"SortOrder", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"CategoryShort", "Category Short"}, {"SortOrder", "Sort Order"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

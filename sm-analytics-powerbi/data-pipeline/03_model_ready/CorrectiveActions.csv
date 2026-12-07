@@ -1,0 +1,209 @@
+CAID,LineID,IssueCode,Source,Action,Owner,Opened,Due,Closed,EightDID,PreOccurrences,PreProduced
+CA-26-0026,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-05-31,2026-07-12,2026-09-01,,0,0
+CA-26-0013,L02,L02-01,Internal defect,Implement poka-yoke & update work instruction,Process Engineering,2026-06-02,2026-07-14,2026-06-22,,0,0
+CA-26-0079,L06,L06-05,Process audit,Re-qualify fixture locators & add vision check,Quality Engineering,2026-06-02,2026-06-30,2026-06-25,,0,0
+CA-26-0094,L07,L07-08,Internal defect,Root-cause analysis & test-limit review,Quality Engineering,2026-06-02,2026-06-23,2026-06-27,,0,0
+CA-26-0045,L04,L04-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Process Engineering,2026-06-03,2026-06-24,2026-07-01,,0,0
+CA-26-0060,L05,L05-02,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-06-04,2026-06-25,2026-07-10,,0,0
+CA-26-0136,L09,L09-04,Internal defect,Root-cause analysis & test-limit review,Production,2026-06-05,2026-07-10,2026-06-27,,0,0
+CA-26-0001,L01,L01-03,Internal defect,Implement poka-yoke & update work instruction,Process Engineering,2026-06-08,2026-07-13,2026-06-18,,3,2249
+CA-26-0095,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-06-09,2026-06-30,2026-06-24,,21,3507
+CA-26-0121,L08,L08-01,Internal defect,Implement poka-yoke & update work instruction,Quality Engineering,2026-06-09,2026-07-14,2026-07-12,,10,2417
+CA-26-0154,L07,L07-02,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-06-10,2026-07-08,2026-07-05,8D-26-001,32,5793
+CA-26-0027,L03,L03-03,Process audit,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-06-13,2026-07-18,2026-09-25,,38,13934
+CA-26-0080,L06,L06-09,Internal defect,Add presence-detection sensor & error-proof kitting,Production,2026-06-14,2026-07-05,2026-07-02,,7,12254
+CA-26-0061,L05,L05-04,Process audit,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-06-15,2026-07-06,2026-08-10,8D-26-068,24,11899
+CA-26-0014,L02,L02-06,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-06-16,2026-07-28,2026-06-24,8D-26-059,29,26680
+CA-26-0096,L07,L07-08,Internal defect,Root-cause analysis & test-limit review,Production,2026-06-17,2026-07-22,2026-07-10,,36,18072
+CA-26-0155,L01,L01-06,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-06-17,2026-07-15,2026-07-09,8D-26-002,21,31722
+CA-26-0156,L09,L09-07,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-06-17,2026-07-15,2026-06-30,8D-26-003,5,12437
+CA-26-0122,L08,L08-06,Internal defect,Root-cause analysis & test-limit review,Process Engineering,2026-06-18,2026-07-30,2026-07-11,,27,14221
+CA-26-0157,L01,L01-03,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-06-18,2026-07-16,2026-07-25,8D-26-004,39,35501
+CA-26-0158,L03,L03-07,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-06-18,2026-07-16,2026-07-11,8D-26-005,90,22914
+CA-26-0159,L06,L06-05,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-06-18,2026-07-16,2026-06-29,8D-26-006,24,18240
+CA-26-0160,L06,L06-03,Customer complaint,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-06-19,2026-07-17,2026-08-04,8D-26-007,49,20225
+CA-26-0046,L04,L04-04,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-06-20,2026-07-25,2026-07-09,,46,29372
+CA-26-0161,L03,L03-01,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-06-20,2026-07-18,2026-08-11,8D-26-008,329,27921
+CA-26-0002,L01,L01-02,Internal defect,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-06-22,2026-07-13,2026-07-05,,60,45475
+CA-26-0081,L06,L06-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-06-23,2026-07-28,2026-07-17,,40,25347
+CA-26-0097,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-06-23,2026-07-28,2026-07-09,,167,28337
+CA-26-0028,L03,L03-08,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-06-24,2026-07-22,2026-07-07,,63,34326
+CA-26-0062,L05,L05-03,Process audit,Optimise weld parameters & tip-dress frequency,Maintenance,2026-06-25,2026-08-06,2026-08-30,,74,28509
+CA-26-0137,L09,L09-07,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-06-26,2026-07-17,2026-08-13,,16,24197
+CA-26-0123,L08,L08-02,Internal defect,Re-qualify fixture locators & add vision check,Quality Engineering,2026-06-28,2026-07-19,2026-07-19,8D-26-086,82,26801
+CA-26-0148,L10,L10-05,Internal defect,Implement poka-yoke & update work instruction,Quality Engineering,2026-06-29,2026-08-10,2026-08-08,,24,71468
+CA-26-0098,L07,L07-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Process Engineering,2026-07-01,2026-07-22,2026-07-27,,237,43010
+CA-26-0082,L06,L06-01,Internal defect,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-07-03,2026-08-07,2026-07-19,,158,42289
+CA-26-0015,L02,L02-01,Internal defect,Implement poka-yoke & update work instruction,Maintenance,2026-07-04,2026-08-15,2026-07-27,,116,83281
+CA-26-0047,L04,L04-07,Internal defect,Re-qualify fixture locators & add vision check,Production,2026-07-04,2026-07-25,2026-08-08,,90,58541
+CA-26-0162,L09,L09-07,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-04,2026-08-01,2026-07-15,8D-26-009,24,34411
+CA-26-0029,L03,L03-05,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-07-05,2026-08-09,2026-09-08,,202,57228
+CA-26-0163,L03,L03-01,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-05,2026-08-02,2026-07-29,8D-26-010,634,57228
+CA-26-0164,L05,L05-07,Customer complaint,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-07-05,2026-08-02,2026-08-15,8D-26-011,73,44414
+CA-26-0165,L08,L08-03,Customer complaint,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-07-05,2026-08-02,2026-08-22,8D-26-012,77,35495
+CA-26-0166,L08,L08-01,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-07-06,2026-08-03,2026-08-06,8D-26-013,148,35495
+CA-26-0167,L09,L09-07,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-06,2026-08-03,2026-08-20,8D-26-014,25,35269
+CA-26-0124,L08,L08-03,Internal defect,Add presence-detection sensor & error-proof kitting,Maintenance,2026-07-07,2026-08-04,2026-09-14,,80,37036
+CA-26-0003,L01,L01-09,Internal defect,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-07-10,2026-08-07,2026-07-31,,55,104393
+CA-26-0063,L05,L05-06,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-07-10,2026-08-21,2026-09-25,8D-26-069,102,52214
+CA-26-0099,L07,L07-01,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-07-10,2026-08-21,2026-07-31,,957,59884
+CA-26-0168,L03,L03-03,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-11,2026-08-08,2026-09-13,8D-26-015,221,69716
+CA-26-0048,L04,L04-05,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-07-12,2026-08-16,2026-08-22,,111,74643
+CA-26-0169,L02,L02-01,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-07-12,2026-08-09,2026-08-10,8D-26-016,139,106178
+CA-26-0030,L03,L03-07,Internal defect,Re-qualify fixture locators & add vision check,Production,2026-07-13,2026-08-10,2026-09-02,,213,71203
+CA-26-0083,L06,L06-01,Internal defect,Optimise weld parameters & tip-dress frequency,Process Engineering,2026-07-14,2026-08-18,2026-09-16,8D-26-074,189,58424
+CA-26-0138,L09,L09-01,Internal defect,Root-cause analysis & test-limit review,Maintenance,2026-07-15,2026-08-12,2026-08-27,8D-26-088,120,47205
+CA-26-0170,L02,L02-01,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-07-16,2026-08-13,2026-08-09,8D-26-017,162,117185
+CA-26-0100,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-07-17,2026-08-21,2026-08-09,8D-26-080,369,72226
+CA-26-0016,L02,L02-09,Internal defect,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-07-18,2026-08-29,2026-08-18,,91,124634
+CA-26-0064,L05,L05-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-07-19,2026-08-23,2026-08-26,,122,65147
+CA-26-0049,L04,L04-03,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-07-22,2026-08-19,2026-08-10,,155,87900
+CA-26-0149,L10,L10-02,Internal defect,Re-qualify fixture locators & add vision check,Production,2026-07-22,2026-08-19,2026-08-27,,106,138534
+CA-26-0171,L02,L02-06,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-22,2026-08-19,2026-08-14,8D-26-018,93,124658
+CA-26-0172,L03,L03-08,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-07-22,2026-08-19,2026-09-16,8D-26-019,154,83683
+CA-26-0173,L10,L10-04,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-07-22,2026-08-19,2026-08-22,8D-26-020,57,138534
+CA-26-0004,L01,L01-02,Internal defect,Add presence-detection sensor & error-proof kitting,Maintenance,2026-07-23,2026-09-03,2026-08-02,,153,130250
+CA-26-0031,L03,L03-01,Process audit,Adjust tool offset compensation & add SPC on characteristic,Production,2026-07-23,2026-08-27,2026-08-12,8D-26-061,833,83643
+CA-26-0174,L01,L01-06,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-07-23,2026-08-20,2026-09-03,8D-26-021,104,130250
+CA-26-0125,L08,L08-01,Internal defect,Implement poka-yoke & update work instruction,Production,2026-07-24,2026-08-28,2026-08-10,,185,51723
+CA-26-0139,L09,L09-02,Internal defect,Root-cause analysis & test-limit review,Maintenance,2026-07-25,2026-08-22,2026-09-16,,118,52026
+CA-26-0175,L07,L07-01,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-07-26,2026-08-23,2026-08-09,8D-26-022,1030,74305
+CA-26-0101,L07,L07-05,Internal defect,"Supplier containment, incoming inspection & SCAR",Maintenance,2026-07-27,2026-08-31,2026-09-15,,326,74305
+CA-26-0084,L06,L06-02,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-07-29,2026-09-09,2026-08-30,,143,66467
+CA-26-0032,L03,L03-07,Internal defect,Re-qualify fixture locators & add vision check,Process Engineering,2026-07-31,2026-08-21,2026-10-05,,194,83510
+CA-26-0050,L04,L04-03,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-08-01,2026-08-29,2026-08-17,,137,87833
+CA-26-0102,L07,L07-07,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-08-01,2026-09-12,2026-08-29,,241,74367
+CA-26-0065,L05,L05-02,Process audit,Optimise weld parameters & tip-dress frequency,Production,2026-08-02,2026-09-13,2026-09-09,,155,65259
+CA-26-0176,L08,L08-03,Customer complaint,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-08-02,2026-08-30,2026-09-02,8D-26-023,111,51845
+CA-26-0005,L01,L01-07,Internal defect,Implement poka-yoke & update work instruction,Process Engineering,2026-08-03,2026-09-14,2026-09-01,,94,130398
+CA-26-0017,L02,L02-03,Internal defect,Implement poka-yoke & update work instruction,Maintenance,2026-08-05,2026-09-02,2026-08-29,,231,124602
+CA-26-0103,L07,L07-01,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-08-05,2026-08-26,2026-08-20,,902,74449
+CA-26-0177,L09,L09-05,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-08-05,2026-09-02,2026-09-19,8D-26-024,50,52206
+CA-26-0178,L09,L09-04,Customer complaint,Root-cause analysis & test-limit review,Quality Engineering,2026-08-06,2026-09-03,2026-08-31,8D-26-025,52,52233
+CA-26-0179,L02,L02-06,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-08-07,2026-09-04,2026-09-19,8D-26-026,108,124703
+CA-26-0033,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-08-08,2026-09-19,2026-08-20,,690,83521
+CA-26-0126,L08,L08-07,Internal defect,Root-cause analysis & test-limit review,Process Engineering,2026-08-08,2026-09-19,2026-10-11,8D-26-087,68,51901
+CA-26-0180,L02,L02-01,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-08-10,2026-09-07,2026-09-18,8D-26-027,127,124750
+CA-26-0181,L03,L03-05,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-08-10,2026-09-07,2026-09-30,8D-26-028,279,83539
+CA-26-0085,L06,L06-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Process Engineering,2026-08-11,2026-09-01,2026-08-31,8D-26-075,62,66554
+CA-26-0104,L07,L07-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Process Engineering,2026-08-11,2026-09-15,2026-09-10,,340,74203
+CA-26-0066,L05,L05-03,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-08-13,2026-09-24,2026-10-16,8D-26-070,146,64892
+CA-26-0140,L09,L09-03,Internal defect,Root-cause analysis & test-limit review,Process Engineering,2026-08-14,2026-09-11,2026-08-25,8D-26-089,69,52231
+CA-26-0182,L04,L04-04,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-08-14,2026-09-11,2026-09-06,8D-26-029,99,87902
+CA-26-0006,L01,L01-07,Internal defect,Implement poka-yoke & update work instruction,Maintenance,2026-08-15,2026-09-19,2026-09-09,8D-26-056,100,130075
+CA-26-0105,L07,L07-05,Internal defect,"Supplier containment, incoming inspection & SCAR",Quality Engineering,2026-08-15,2026-09-26,2026-10-10,8D-26-081,306,74134
+CA-26-0051,L04,L04-05,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-08-17,2026-09-07,2026-09-23,,121,87956
+CA-26-0150,L10,L10-04,Internal defect,Re-qualify fixture locators & add vision check,Process Engineering,2026-08-17,2026-09-07,2026-09-05,,73,138393
+CA-26-0127,L08,L08-09,Internal defect,Re-qualify fixture locators & add vision check,Production,2026-08-19,2026-09-23,2026-09-12,,64,51998
+CA-26-0034,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-08-21,2026-10-02,2026-09-27,,595,83421
+CA-26-0086,L06,L06-09,Internal defect,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-08-21,2026-10-02,2026-09-13,8D-26-076,31,66542
+CA-26-0183,L08,L08-02,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-08-21,2026-09-18,2026-09-15,8D-26-030,146,52059
+CA-26-0106,L07,L07-07,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-08-22,2026-09-26,2026-09-13,,231,74168
+CA-26-0184,L02,L02-04,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-08-22,2026-09-19,2026-09-13,8D-26-031,182,124829
+CA-26-0018,L02,L02-03,Internal defect,Implement poka-yoke & update work instruction,Process Engineering,2026-08-23,2026-10-04,2026-09-04,,208,124933
+CA-26-0067,L05,L05-01,Internal defect,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-08-23,2026-09-27,2026-09-25,,279,64984
+CA-26-0141,L09,L09-03,Internal defect,Root-cause analysis & test-limit review,Maintenance,2026-08-24,2026-09-21,2026-09-30,8D-26-090,68,52126
+CA-26-0035,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-08-27,2026-10-08,2026-10-17,,571,83469
+CA-26-0185,L01,L01-01,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-08-28,2026-09-25,2026-09-19,8D-26-032,207,129685
+CA-26-0128,L08,L08-02,Internal defect,Re-qualify fixture locators & add vision check,Quality Engineering,2026-08-29,2026-09-19,2026-10-12,,146,52117
+CA-26-0186,L07,L07-07,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-08-29,2026-09-26,2026-09-19,8D-26-033,219,74112
+CA-26-0007,L01,L01-08,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-08-30,2026-10-11,2026-09-22,,73,129552
+CA-26-0187,L09,L09-01,Customer complaint,Root-cause analysis & test-limit review,Quality Engineering,2026-08-30,2026-09-27,2026-09-14,8D-26-034,97,52099
+CA-26-0087,L06,L06-07,Internal defect,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-08-31,2026-10-12,2026-09-16,8D-26-077,72,66834
+CA-26-0107,L07,L07-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-08-31,2026-09-21,2026-09-19,,327,74141
+CA-26-0068,L05,L05-07,Internal defect,Optimise weld parameters & tip-dress frequency,Process Engineering,2026-09-02,2026-09-23,2026-11-23,,116,65065
+CA-26-0188,L01,L01-07,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-09-02,2026-09-30,2026-09-30,8D-26-035,86,129340
+CA-26-0019,L02,L02-02,Internal defect,Add presence-detection sensor & error-proof kitting,Production,2026-09-03,2026-10-15,2026-09-20,,216,125241
+CA-26-0189,L10,L10-01,Customer complaint,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-09-03,2026-10-01,2026-10-06,8D-26-036,133,139497
+CA-26-0036,L03,L03-01,Process audit,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-09-05,2026-10-17,2026-12-02,,507,83405
+CA-26-0052,L04,L04-07,Internal defect,Re-qualify fixture locators & add vision check,Maintenance,2026-09-05,2026-10-03,2026-10-07,,97,87828
+CA-26-0108,L07,L07-03,Process audit,Improve cleanliness controls & update visual standard,Production,2026-09-07,2026-10-12,2026-09-27,8D-26-082,485,74065
+CA-26-0069,L05,L05-01,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-09-08,2026-10-20,2026-10-19,8D-26-071,244,65163
+CA-26-0129,L08,L08-03,Internal defect,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-09-10,2026-10-22,2026-10-16,,102,52028
+CA-26-0142,L09,L09-02,Internal defect,Root-cause analysis & test-limit review,Production,2026-09-10,2026-10-15,2026-10-06,,100,51998
+CA-26-0109,L07,L07-04,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-09-11,2026-10-09,2026-10-04,8D-26-083,314,74125
+CA-26-0020,L02,L02-04,Internal defect,Re-qualify fixture locators & add vision check,Process Engineering,2026-09-13,2026-10-11,2026-09-29,,193,125302
+CA-26-0088,L06,L06-01,Internal defect,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-09-14,2026-10-26,2026-10-11,,128,66883
+CA-26-0070,L05,L05-09,Internal defect,Add presence-detection sensor & error-proof kitting,Production,2026-09-15,2026-10-20,2026-10-26,8D-26-072,72,65351
+CA-26-0037,L03,L03-01,Process audit,Adjust tool offset compensation & add SPC on characteristic,Production,2026-09-17,2026-10-29,2026-10-15,8D-26-062,442,83440
+CA-26-0110,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-09-17,2026-10-22,2026-10-24,8D-26-084,309,74079
+CA-26-0008,L01,L01-01,Internal defect,Implement poka-yoke & update work instruction,Production,2026-09-18,2026-10-16,2026-10-23,8D-26-057,213,129402
+CA-26-0053,L04,L04-03,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-09-19,2026-10-10,2026-10-26,8D-26-064,96,88034
+CA-26-0190,L03,L03-05,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-09-20,2026-10-18,2026-10-17,8D-26-037,235,83531
+CA-26-0143,L09,L09-01,Internal defect,Root-cause analysis & test-limit review,Production,2026-09-21,2026-10-19,2026-10-13,,85,51909
+CA-26-0111,L07,L07-07,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-09-22,2026-11-03,2026-11-04,,160,74261
+CA-26-0130,L08,L08-03,Process audit,Add presence-detection sensor & error-proof kitting,Quality Engineering,2026-09-22,2026-11-03,2026-10-28,,98,52000
+CA-26-0151,L10,L10-04,Internal defect,Re-qualify fixture locators & add vision check,Quality Engineering,2026-09-23,2026-10-21,2026-10-24,,83,139907
+CA-26-0071,L05,L05-01,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-09-24,2026-11-05,2026-11-06,,210,65439
+CA-26-0021,L02,L02-04,Internal defect,Re-qualify fixture locators & add vision check,Maintenance,2026-09-26,2026-10-31,2026-10-06,8D-26-060,174,125159
+CA-26-0089,L06,L06-01,Internal defect,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-09-27,2026-11-01,2026-10-27,,116,66946
+CA-26-0038,L03,L03-02,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-09-30,2026-11-04,2026-11-17,,322,83698
+CA-26-0112,L07,L07-01,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-09-30,2026-11-11,2026-10-14,,563,74146
+CA-26-0054,L04,L04-04,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-10-01,2026-10-22,2026-10-19,8D-26-065,128,87776
+CA-26-0072,L05,L05-06,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-02,2026-11-13,2026-11-08,,117,65407
+CA-26-0191,L10,L10-06,Customer complaint,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-10-02,2026-10-30,2026-10-14,8D-26-038,38,139223
+CA-26-0090,L06,L06-05,Process audit,Re-qualify fixture locators & add vision check,Maintenance,2026-10-04,2026-11-08,2026-11-05,8D-26-078,93,67081
+CA-26-0113,L07,L07-07,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-06,2026-11-10,2026-11-14,,147,74187
+CA-26-0131,L08,L08-03,Internal defect,Add presence-detection sensor & error-proof kitting,Process Engineering,2026-10-06,2026-11-03,2026-10-24,,79,51772
+CA-26-0009,L01,L01-01,Internal defect,Implement poka-yoke & update work instruction,Quality Engineering,2026-10-09,2026-11-13,2026-10-27,,215,129585
+CA-26-0055,L04,L04-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-10-10,2026-11-21,2026-11-26,8D-26-066,203,87696
+CA-26-0073,L05,L05-03,Internal defect,Optimise weld parameters & tip-dress frequency,Production,2026-10-10,2026-10-31,2026-11-22,,182,65177
+CA-26-0144,L09,L09-02,Internal defect,Root-cause analysis & test-limit review,Maintenance,2026-10-11,2026-11-08,2026-11-16,,92,51892
+CA-26-0114,L07,L07-01,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-10-13,2026-11-17,2026-11-11,8D-26-085,590,74445
+CA-26-0039,L03,L03-05,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-10-14,2026-11-18,2026-12-02,,253,83592
+CA-26-0132,L08,L08-01,Internal defect,Implement poka-yoke & update work instruction,Production,2026-10-15,2026-11-26,2026-12-01,,98,51794
+CA-26-0192,L02,L02-03,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-10-15,2026-11-12,2026-11-13,8D-26-039,147,125082
+CA-26-0193,L03,L03-04,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-15,2026-11-12,2026-11-04,8D-26-040,268,83627
+CA-26-0022,L02,L02-02,Internal defect,Add presence-detection sensor & error-proof kitting,Maintenance,2026-10-16,2026-11-06,2026-10-31,,212,125069
+CA-26-0152,L10,L10-03,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-17,2026-11-07,2026-11-10,,93,138807
+CA-26-0010,L01,L01-09,Internal defect,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-10-18,2026-11-22,2026-11-21,8D-26-058,56,129075
+CA-26-0145,L09,L09-04,Internal defect,Root-cause analysis & test-limit review,Quality Engineering,2026-10-19,2026-11-09,2026-11-27,,51,51928
+CA-26-0074,L05,L05-01,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-10-21,2026-11-18,2026-11-21,,149,64934
+CA-26-0194,L09,L09-01,Customer complaint,Root-cause analysis & test-limit review,Quality Engineering,2026-10-21,2026-11-18,2026-11-16,8D-26-041,61,51939
+CA-26-0040,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Process Engineering,2026-10-22,2026-11-19,2026-11-29,,306,83553
+CA-26-0115,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-10-22,2026-11-12,2026-11-09,,302,74383
+CA-26-0056,L04,L04-04,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-10-23,2026-11-13,2026-11-11,8D-26-067,118,87890
+CA-26-0091,L06,L06-06,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-10-23,2026-11-27,2026-11-28,8D-26-079,100,66907
+CA-26-0195,L04,L04-05,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-24,2026-11-21,2026-11-09,8D-26-042,136,87859
+CA-26-0196,L04,L04-05,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-25,2026-11-22,,8D-26-043,136,87851
+CA-26-0197,L06,L06-05,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-10-26,2026-11-23,2026-11-27,8D-26-044,103,66896
+CA-26-0011,L01,L01-07,Internal defect,Implement poka-yoke & update work instruction,Maintenance,2026-10-27,2026-12-01,2026-11-16,,69,129215
+CA-26-0116,L07,L07-05,Process audit,"Supplier containment, incoming inspection & SCAR",Process Engineering,2026-10-28,2026-12-09,2026-11-24,,216,74415
+CA-26-0023,L02,L02-01,Internal defect,Implement poka-yoke & update work instruction,Quality Engineering,2026-10-29,2026-12-03,,,167,124808
+CA-26-0198,L04,L04-01,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-10-29,2026-11-26,2026-11-17,8D-26-045,176,87806
+CA-26-0199,L03,L03-01,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-10-30,2026-11-27,,8D-26-046,294,83696
+CA-26-0200,L04,L04-01,Customer complaint,Adjust tool offset compensation & add SPC on characteristic,Quality Engineering,2026-10-30,2026-11-27,2026-11-28,8D-26-047,172,87740
+CA-26-0201,L10,L10-03,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-10-30,2026-11-27,2026-11-19,8D-26-048,94,138690
+CA-26-0146,L09,L09-02,Internal defect,Root-cause analysis & test-limit review,Quality Engineering,2026-10-31,2026-12-12,2026-11-23,,69,51843
+CA-26-0057,L04,L04-08,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-11-01,2026-11-22,,,75,87814
+CA-26-0075,L05,L05-08,Internal defect,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-11-01,2026-12-06,,8D-26-073,64,64922
+CA-26-0133,L08,L08-03,Internal defect,Add presence-detection sensor & error-proof kitting,Maintenance,2026-11-01,2026-12-06,,,76,51754
+CA-26-0041,L03,L03-02,Process audit,Adjust tool offset compensation & add SPC on characteristic,Production,2026-11-02,2026-11-23,,,227,83604
+CA-26-0202,L10,L10-02,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-11-02,2026-11-30,2026-11-24,8D-26-049,77,138637
+CA-26-0153,L10,L10-05,Internal defect,Implement poka-yoke & update work instruction,Quality Engineering,2026-11-05,2026-12-03,,,36,138783
+CA-26-0092,L06,L06-05,Internal defect,Re-qualify fixture locators & add vision check,Maintenance,2026-11-07,2026-12-05,,,98,66818
+CA-26-0117,L07,L07-05,Process audit,"Supplier containment, incoming inspection & SCAR",Maintenance,2026-11-07,2026-11-28,2026-11-26,,213,74295
+CA-26-0134,L08,L08-05,Internal defect,Implement poka-yoke & update work instruction,Production,2026-11-08,2026-12-06,,,86,51811
+CA-26-0042,L03,L03-05,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-11-09,2026-12-14,2026-12-02,8D-26-063,241,83507
+CA-26-0076,L05,L05-06,Internal defect,Improve cleanliness controls & update visual standard,Production,2026-11-10,2026-12-08,,,96,64839
+CA-26-0118,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-11-14,2026-12-05,2026-11-24,,275,74168
+CA-26-0058,L04,L04-07,Internal defect,Re-qualify fixture locators & add vision check,Quality Engineering,2026-11-16,2026-12-07,,,86,87792
+CA-26-0077,L05,L05-02,Internal defect,Optimise weld parameters & tip-dress frequency,Maintenance,2026-11-16,2026-12-21,,,142,64679
+CA-26-0012,L01,L01-08,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-11-17,2026-12-29,,,100,129687
+CA-26-0024,L02,L02-09,Process audit,"Supplier containment, incoming inspection & SCAR",Supplier Quality,2026-11-18,2026-12-30,,,103,124763
+CA-26-0043,L03,L03-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Maintenance,2026-11-18,2026-12-30,,,255,83491
+CA-26-0147,L09,L09-02,Process audit,Root-cause analysis & test-limit review,Process Engineering,2026-11-18,2026-12-09,,,61,51950
+CA-26-0203,L04,L04-04,Customer complaint,Improve cleanliness controls & update visual standard,Quality Engineering,2026-11-20,2026-12-18,,8D-26-050,73,88031
+CA-26-0093,L06,L06-03,Internal defect,Optimise weld parameters & tip-dress frequency,Process Engineering,2026-11-21,2026-12-26,,,165,66848
+CA-26-0119,L07,L07-08,Process audit,Root-cause analysis & test-limit review,Quality Engineering,2026-11-24,2026-12-15,,,120,73895
+CA-26-0135,L08,L08-07,Internal defect,Root-cause analysis & test-limit review,Process Engineering,2026-11-24,2027-01-05,,,65,51943
+CA-26-0204,L09,L09-01,Customer complaint,Root-cause analysis & test-limit review,Quality Engineering,2026-11-26,2026-12-24,,8D-26-051,73,51821
+CA-26-0044,L03,L03-08,Internal defect,Improve cleanliness controls & update visual standard,Process Engineering,2026-11-27,2026-12-25,,,84,83642
+CA-26-0059,L04,L04-01,Internal defect,Adjust tool offset compensation & add SPC on characteristic,Production,2026-11-29,2026-12-27,,,162,87940
+CA-26-0205,L01,L01-03,Customer complaint,Implement poka-yoke & update work instruction,Quality Engineering,2026-11-29,2026-12-27,,8D-26-052,129,130161
+CA-26-0078,L05,L05-06,Internal defect,Improve cleanliness controls & update visual standard,Quality Engineering,2026-11-30,2027-01-11,,,89,64737
+CA-26-0120,L07,L07-02,Internal defect,Improve cleanliness controls & update visual standard,Maintenance,2026-12-01,2026-12-29,,,301,74114
+CA-26-0025,L02,L02-01,Internal defect,Implement poka-yoke & update work instruction,Production,2026-12-03,2026-12-24,,,198,125113
+CA-26-0206,L05,L05-01,Customer complaint,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-12-03,2026-12-31,,8D-26-053,388,64763
+CA-26-0207,L10,L10-02,Customer complaint,Re-qualify fixture locators & add vision check,Quality Engineering,2026-12-05,2027-01-02,,8D-26-054,73,138888
+CA-26-0208,L05,L05-01,Customer complaint,Optimise weld parameters & tip-dress frequency,Quality Engineering,2026-12-06,2027-01-03,,8D-26-055,410,63709

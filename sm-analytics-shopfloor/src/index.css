@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+
+  --color-base: #0a0a0c;
+  --color-panel: #121216;
+  --color-panel-2: #18181d;
+  --color-panel-3: #1f1f26;
+  --color-edge: #26262e;
+  --color-edge-2: #34343e;
+  --color-ink: #ededf0;
+  --color-ink-2: #a3a3ad;
+  --color-ink-3: #6e6e78;
+  --color-brand: #8b5cf6;
+  --color-brand-2: #a78bfa;
+  --color-brand-deep: #4c1d95;
+  --color-ok: #0aac23;
+  --color-ok-text: #53c556;
+  --color-warn: #fbb315;
+  --color-crit: #dc3c3d;
+  --color-crit-text: #eb6263;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: var(--font-display); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* thin dark scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #34343e transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #34343e; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.panel {
+  background: linear-gradient(180deg, rgba(24,24,29,0.92), rgba(18,18,22,0.92));
+  border: 1px solid var(--color-edge);
+  border-radius: 12px;
+}
+.glass {
+  background: rgba(14, 14, 18, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.label-caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  color: var(--color-ink-3);
+}
+.glow-dot { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent), 0 0 10px currentColor; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .35s ease both; }
+@keyframes pulse-soft { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+.pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+
+/* recharts polish */
+.recharts-cartesian-axis-tick-value { font-variant-numeric: tabular-nums; }
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus, .recharts-rectangle:focus { outline: none; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.75); cursor: pointer; }

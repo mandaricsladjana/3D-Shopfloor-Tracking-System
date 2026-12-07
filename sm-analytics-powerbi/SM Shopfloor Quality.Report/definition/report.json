@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SMAnalyticsDark-69df3cde.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "SMAnalyticsDark-69df3cde.json",
+          "path": "SMAnalyticsDark-69df3cde.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "shopfloor-3d.png",
+          "path": "shopfloor-3d.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "smShopfloor3D7F3A9C2E41B84D6A9E05C1D2B3A4F5E6",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "smShopfloor3D7F3A9C2E41B84D6A9E05C1D2B3A4F5E6.pbiviz.json",
+          "path": "smShopfloor3D7F3A9C2E41B84D6A9E05C1D2B3A4F5E6.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "hideVisualContainerHeader": true,
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

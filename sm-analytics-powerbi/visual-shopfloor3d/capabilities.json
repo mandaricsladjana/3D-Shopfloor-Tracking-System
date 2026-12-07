@@ -1,0 +1,38 @@
+{
+  "dataRoles": [
+    { "name": "line", "kind": "Grouping", "displayName": "Line code" },
+    { "name": "ppm", "kind": "Measure", "displayName": "Defect rate (PPM)" },
+    { "name": "fpy", "kind": "Measure", "displayName": "First pass yield (0-1)" },
+    { "name": "produced", "kind": "Measure", "displayName": "Produced units" },
+    { "name": "scrapRate", "kind": "Measure", "displayName": "Scrap rate (0-1)" },
+    { "name": "copq", "kind": "Measure", "displayName": "COPQ" },
+    { "name": "complaints", "kind": "Measure", "displayName": "Customer complaints" },
+    { "name": "status", "kind": "Measure", "displayName": "Status level (1 green, 2 yellow, 3 red)" }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        { "line": { "max": 1 }, "ppm": { "max": 1 }, "fpy": { "max": 1 }, "produced": { "max": 1 }, "scrapRate": { "max": 1 }, "copq": { "max": 1 }, "complaints": { "max": 1 }, "status": { "max": 1 } }
+      ],
+      "categorical": {
+        "categories": { "for": { "in": "line" }, "dataReductionAlgorithm": { "top": { "count": 100 } } },
+        "values": {
+          "select": [
+            { "bind": { "to": "ppm" } },
+            { "bind": { "to": "fpy" } },
+            { "bind": { "to": "produced" } },
+            { "bind": { "to": "scrapRate" } },
+            { "bind": { "to": "copq" } },
+            { "bind": { "to": "complaints" } },
+            { "bind": { "to": "status" } }
+          ]
+        }
+      }
+    }
+  ],
+  "drilldown": { "roles": ["line"] },
+  "supportsLandingPage": false,
+  "supportsMultiVisualSelection": true,
+  "suppressDefaultTitle": true,
+  "privileges": []
+}
