@@ -96,8 +96,12 @@ function page(key, displayName, opts = {}) {
 // Header band: layouts are authored for a 104 px band (rule at y=104, body from y=124 to 1048).
 // fitLayout() stretches the band to HEADER.band px and moves/scales the body below it proportionally,
 // so the page keeps its 1080 px height. Tooltip pages are left as authored.
-const HEADER = { band: 140, bodyTop: 160 }
+const HEADER = { band: 180, bodyTop: 200 }
 function fitLayout(p, pos) {
+  if (pos.abs) {
+    const { abs, ...rest } = pos
+    return rest
+  }
   if (p.tooltip) return pos
   const AUTH_BAND = 104, AUTH_BODY = 124, BOTTOM = 1048
   if (pos.y < 110) {
@@ -138,7 +142,7 @@ function brandBar(p) {
   })
 }
 
-function button(p, key, pos, label, link, { active = false, primary = false, icon, tooltip } = {}) {
+function button(p, key, pos, label, link, { active = false, primary = false, icon, tooltip, size = 12 } = {}) {
   const fill = active ? '#221A38' : primary ? '#2A1F48' : C.panel
   const stroke = active || primary ? C.brand : C.edge
   const textColor = active ? '#FFFFFF' : primary ? C.brand2 : C.ink2
@@ -152,7 +156,7 @@ function button(p, key, pos, label, link, { active = false, primary = false, ico
     objects: {
       text: [
         { properties: { show: L(true) } },
-        { properties: { text: L(label), fontSize: L(12), fontFamily: L(FONT.display), fontColor: col(textColor), horizontalAlignment: L('center'), bold: L(false) }, selector: { id: 'default' } },
+        { properties: { text: L(label), fontSize: L(size), fontFamily: L(FONT.display), fontColor: col(textColor), horizontalAlignment: L('center'), bold: L(false) }, selector: { id: 'default' } },
         { properties: { fontColor: col('#FFFFFF') }, selector: { id: 'hover' } },
         { properties: { fontColor: col(C.ink3) }, selector: { id: 'disabled' } },
       ],
@@ -183,8 +187,8 @@ function dateSlicer(p, pos) {
     query: { queryState: { Values: { projections: [Col('Date', 'Date')] } } },
     objects: {
       data: [{ properties: { mode: L('Between'), startDate: { expr: { Literal: { Value: "datetime'2026-11-05T00:00:00'" } } }, endDate: { expr: { Literal: { Value: "datetime'2026-12-04T00:00:00'" } } } } }],
-      header: [{ properties: { show: L(true), text: L('PRODUCTION PERIOD'), fontColor: col(C.ink3), textSize: L(9), fontFamily: L(FONT.display) } }],
-      date: [{ properties: { fontColor: col(C.ink), background: col(C.panel2), textSize: L(11) } }],
+      header: [{ properties: { show: L(true), text: L('PRODUCTION PERIOD'), fontColor: col(C.ink3), textSize: L(12), fontFamily: L(FONT.display) } }],
+      date: [{ properties: { fontColor: col(C.ink), background: col(C.panel2), textSize: L(15) } }],
       general: [{
         properties: {
           filter: {
@@ -385,8 +389,10 @@ function notBlankFilter(id, entity, column) {
 }
 
 // ---------- header band shared by pages ----------
-function header(p, title, sub, nav, { titleCols = 5 } = {}) {
-  textbox(p, 'page_title', { ...rect([1, 1, 1 + titleCols, 2]), y: 28, height: 66 }, title, { size: 30, sub, subSize: 14 })
+const HB = { titleY: 16, titleH: 90, rowY: 116, rowH: 48, navW: 290 }
+const slicerPos = () => ({ ...rect([9, 1, 13, 2]), y: 24, height: 136, abs: true })
+function header(p, title, sub) {
+  textbox(p, 'page_title', { ...rect([1, 1, 9, 2]), y: HB.titleY, height: HB.titleH, abs: true }, title, { size: 40, sub, subSize: 17 })
   brandBar(p)
 }
 
@@ -406,10 +412,9 @@ const NAV = [
   ['Line Comparison', P.cmp],
   ['Management Overview', P.ovw],
 ]
-function navBar(p, region) {
-  const r = rect(region)
-  const s = slots({ ...r, y: 40, height: 40 }, 3, 8)
-  NAV.forEach(([label, target], i) => button(p, 'nav' + i, s[i], label, { type: 'PageNavigation', page: target.name }, { active: target === p }))
+function navBar(p) {
+  const s = slots({ x: CANVAS.m, y: HB.rowY, width: 3 * HB.navW + 2 * 12, height: HB.rowH, abs: true }, 3, 12).map((q) => ({ ...q, abs: true }))
+  NAV.forEach(([label, target], i) => button(p, 'nav' + i, s[i], label, { type: 'PageNavigation', page: target.name }, { active: target === p, size: 15 }))
 }
 const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 
@@ -417,8 +422,8 @@ const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 {
   const p = P.floor
   header(p, 'Shopfloor Quality Status — 10 Production Lines', 'Plant North · Vehicle & Components  ·  drag to rotate · scroll to zoom · hover a line for KPIs · right-click to drill through')
-  navBar(p, [6, 1, 9, 2])
-  dateSlicer(p, { ...rect([9, 1, 13, 2]), y: 28, height: 66 })
+  navBar(p)
+  dateSlicer(p, slicerPos())
   // floor hero: scatter whose plot area is the isometric render; X/Y = projected line anchors (0..1)
   const floor = rect([1, 2, 10, 13])
   floor.y = 124
@@ -473,13 +478,12 @@ const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 // ---------- 2. Line Quality Dashboard (drillthrough) ----------
 {
   const p = P.dash
-  header(p, 'Line Quality Performance', null, null, { titleCols: 3 })
-  textCard(p, 'line_title', { ...rect([4, 1, 7, 2]), y: 30, height: 30 }, 'Line Title', { size: 14, transparent: true, border: false })
-  textCard(p, 'line_status', { ...rect([4, 1, 7, 2]), y: 62, height: 30 }, 'Status Badge', { size: 12, colorMeasure: 'Status Text Color', transparent: true, border: false })
-  const nr = rect([7, 1, 9, 2])
-  const nb = slots({ ...nr, y: 40, height: 40 }, 1)
-  button(p, 'back', nb[0], '‹  Back', { type: 'Back' }, { primary: true })
-  dateSlicer(p, { ...rect([9, 1, 13, 2]), y: 28, height: 66 })
+  header(p, 'Line Quality Performance', null)
+  textCard(p, 'line_title', { x: CANVAS.m + 200 + 24, y: HB.rowY - 6, width: rect([9, 1, 13, 2]).x - 24 - (CANVAS.m + 200 + 24), height: 34, abs: true }, 'Line Title', { size: 20, transparent: true, border: false })
+  textCard(p, 'line_status', { x: CANVAS.m + 200 + 24, y: HB.rowY + 28, width: rect([9, 1, 13, 2]).x - 24 - (CANVAS.m + 200 + 24), height: 30, abs: true }, 'Status Badge', { size: 15, colorMeasure: 'Status Text Color', transparent: true, border: false })
+  const nb = [{ x: CANVAS.m, y: HB.rowY, width: 200, height: HB.rowH, abs: true }]
+  button(p, 'back', nb[0], '‹  Back', { type: 'Back' }, { primary: true, size: 15 })
+  dateSlicer(p, slicerPos())
   const k = rect([1, 2, 13, 4])
   k.y = 124
   k.height = 126
@@ -520,12 +524,12 @@ const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 // ---------- 3. Line Quality Management (drillthrough) ----------
 {
   const p = P.qm
-  header(p, 'Corrective Actions, 8D & Repeat Defects', null, null, { titleCols: 3 })
-  textCard(p, 'line_title', { ...rect([4, 1, 7, 2]), y: 30, height: 30 }, 'Line Title', { size: 14, transparent: true, border: false })
-  textCard(p, 'line_status', { ...rect([4, 1, 7, 2]), y: 62, height: 30 }, 'Status Badge', { size: 12, colorMeasure: 'Status Text Color', transparent: true, border: false })
-  const nb = slots({ ...rect([7, 1, 9, 2]), y: 40, height: 40 }, 1)
-  button(p, 'back', nb[0], '‹  Back', { type: 'Back' }, { primary: true })
-  dateSlicer(p, { ...rect([9, 1, 13, 2]), y: 28, height: 66 })
+  header(p, 'Corrective Actions, 8D & Repeat Defects', null)
+  textCard(p, 'line_title', { x: CANVAS.m + 200 + 24, y: HB.rowY - 6, width: rect([9, 1, 13, 2]).x - 24 - (CANVAS.m + 200 + 24), height: 34, abs: true }, 'Line Title', { size: 20, transparent: true, border: false })
+  textCard(p, 'line_status', { x: CANVAS.m + 200 + 24, y: HB.rowY + 28, width: rect([9, 1, 13, 2]).x - 24 - (CANVAS.m + 200 + 24), height: 30, abs: true }, 'Status Badge', { size: 15, colorMeasure: 'Status Text Color', transparent: true, border: false })
+  const nb = [{ x: CANVAS.m, y: HB.rowY, width: 200, height: HB.rowH, abs: true }]
+  button(p, 'back', nb[0], '‹  Back', { type: 'Back' }, { primary: true, size: 15 })
+  dateSlicer(p, slicerPos())
   const k = rect([1, 2, 13, 4])
   k.y = 124
   k.height = 126
@@ -572,8 +576,8 @@ const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 {
   const p = P.cmp
   header(p, 'Line Benchmark — Defect Rate, Yield & COPQ vs Target', 'Every line against its own targets · right-click a line to drill through')
-  navBar(p, [6, 1, 9, 2])
-  dateSlicer(p, { ...rect([9, 1, 13, 2]), y: 28, height: 66 })
+  navBar(p)
+  dateSlicer(p, slicerPos())
   const k = rect([1, 2, 13, 4])
   k.y = 124
   k.height = 126
@@ -612,8 +616,8 @@ const lineCodeDrill = Col('Line', 'Line Code', 'Line')
 {
   const p = P.ovw
   header(p, 'Plant Quality at a Glance — Where Management Must Act', 'Quality Management Insights are generated from the data for the selected period')
-  navBar(p, [6, 1, 9, 2])
-  dateSlicer(p, { ...rect([9, 1, 13, 2]), y: 28, height: 66 })
+  navBar(p)
+  dateSlicer(p, slicerPos())
   const k = rect([1, 2, 13, 4])
   k.y = 124
   k.height = 126

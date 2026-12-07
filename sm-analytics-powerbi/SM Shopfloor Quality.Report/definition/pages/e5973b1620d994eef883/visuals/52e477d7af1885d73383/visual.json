@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "52e477d7af1885d73383",
   "position": {
-    "x": 815,
-    "y": 54,
-    "width": 143,
-    "height": 54,
+    "x": 32,
+    "y": 116,
+    "width": 290,
+    "height": 48,
     "z": 1300,
     "tabOrder": 1300
   },
@@ -36,7 +36,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             },

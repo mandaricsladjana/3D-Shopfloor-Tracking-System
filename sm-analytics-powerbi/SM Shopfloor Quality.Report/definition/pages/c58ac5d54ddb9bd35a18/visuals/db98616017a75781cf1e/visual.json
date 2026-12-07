@@ -3,9 +3,9 @@
   "name": "db98616017a75781cf1e",
   "position": {
     "x": 32,
-    "y": 38,
-    "width": 446,
-    "height": 89,
+    "y": 16,
+    "width": 1229,
+    "height": 90,
     "z": 2600,
     "tabOrder": 2600
   },
@@ -22,7 +22,7 @@
                     "value": "Line Quality Performance",
                     "textStyle": {
                       "fontFamily": "Bahnschrift",
-                      "fontSize": "30px",
+                      "fontSize": "40px",
                       "color": "#EDEDF0"
                     }
                   }

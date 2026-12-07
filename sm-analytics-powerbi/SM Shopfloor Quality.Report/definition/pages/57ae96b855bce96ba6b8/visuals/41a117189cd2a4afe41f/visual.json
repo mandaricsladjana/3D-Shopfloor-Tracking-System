@@ -3,9 +3,9 @@
   "name": "41a117189cd2a4afe41f",
   "position": {
     "x": 32,
-    "y": 38,
-    "width": 759,
-    "height": 89,
+    "y": 16,
+    "width": 1229,
+    "height": 90,
     "z": 6300,
     "tabOrder": 6300
   },
@@ -22,7 +22,7 @@
                     "value": "Line Benchmark — Defect Rate, Yield & COPQ vs Target",
                     "textStyle": {
                       "fontFamily": "Bahnschrift",
-                      "fontSize": "30px",
+                      "fontSize": "40px",
                       "color": "#EDEDF0"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Every line against its own targets · right-click a line to drill through",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14px",
+                      "fontSize": "17px",
                       "color": "#76767F"
                     }
                   }

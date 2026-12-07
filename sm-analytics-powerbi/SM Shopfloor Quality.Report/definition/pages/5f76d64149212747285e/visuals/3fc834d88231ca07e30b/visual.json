@@ -3,9 +3,9 @@
   "name": "3fc834d88231ca07e30b",
   "position": {
     "x": 32,
-    "y": 38,
-    "width": 446,
-    "height": 89,
+    "y": 16,
+    "width": 1229,
+    "height": 90,
     "z": 4700,
     "tabOrder": 4700
   },
@@ -22,7 +22,7 @@
                     "value": "Corrective Actions, 8D & Repeat Defects",
                     "textStyle": {
                       "fontFamily": "Bahnschrift",
-                      "fontSize": "30px",
+                      "fontSize": "40px",
                       "color": "#EDEDF0"
                     }
                   }

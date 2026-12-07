@@ -3,9 +3,9 @@
   "name": "81c55a07f895a4562f58",
   "position": {
     "x": 32,
-    "y": 38,
-    "width": 759,
-    "height": 89,
+    "y": 16,
+    "width": 1229,
+    "height": 90,
     "z": 1100,
     "tabOrder": 1100
   },
@@ -22,7 +22,7 @@
                     "value": "Shopfloor Quality Status — 10 Production Lines",
                     "textStyle": {
                       "fontFamily": "Bahnschrift",
-                      "fontSize": "30px",
+                      "fontSize": "40px",
                       "color": "#EDEDF0"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Plant North · Vehicle & Components  ·  drag to rotate · scroll to zoom · hover a line for KPIs · right-click to drill through",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14px",
+                      "fontSize": "17px",
                       "color": "#76767F"
                     }
                   }
