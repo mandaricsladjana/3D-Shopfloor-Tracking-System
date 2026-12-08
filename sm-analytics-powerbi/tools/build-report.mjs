@@ -22,7 +22,7 @@ const hex = (s, n = 20) => crypto.createHash('md5').update('smr:' + s).digest('h
 
 // ---------- palette ----------
 const C = {
-  page: '#0A0A0C', panel: '#121216', panel2: '#17171C', edge: '#26262E', ink: '#EDEDF0', ink2: '#A3A3AD', ink3: '#76767F',
+  page: '#0A0A0C', panel: '#151122', panel2: '#1B1629', edge: '#3A2D5C', ink: '#EDEDF0', ink2: '#A3A3AD', ink3: '#76767F',
   brand: '#8B5CF6', brand2: '#A78BFA', violet: '#9887EF', orange: '#E76624', aqua: '#00A888', target: '#D9D9E0',
   ok: '#0AAC23', warn: '#FBB315', crit: '#DC3C3D',
 }
@@ -327,7 +327,7 @@ function comboChart(p, key, pos, title, subtitle, category, column, line, { alt,
 
 // Table: columns = [{p: projection, width?, color?: measure for font colour, bold?}]
 function table(p, key, pos, title, subtitle, columns, { alt, sort, filters, fontSize = 11, rowPad = 4, headerSize = 10, tooltipPage } = {}) {
-  const values = [{ properties: { fontColorPrimary: col(C.ink), backColorPrimary: col(C.panel), fontColorSecondary: col(C.ink), backColorSecondary: col('#15151A'), fontSize: L(fontSize), fontFamily: L(FONT.body), wordWrap: L(false) } }]
+  const values = [{ properties: { fontColorPrimary: col(C.ink), backColorPrimary: col(C.panel), fontColorSecondary: col(C.ink), backColorSecondary: col('#18132A'), fontSize: L(fontSize), fontFamily: L(FONT.body), wordWrap: L(false) } }]
   for (const c of columns) if (c.color) values.push({ properties: { fontColor: colorM(c.color) }, selector: wildcard(c.p.queryRef) })
   const visual = {
     visualType: 'tableEx',
@@ -335,7 +335,7 @@ function table(p, key, pos, title, subtitle, columns, { alt, sort, filters, font
     objects: {
       columnHeaders: [{ properties: { fontColor: col(C.ink3), backColor: col(C.panel), fontFamily: L(FONT.display), fontSize: L(headerSize), bold: L(false), columnAdjustment: L('growToFit'), autoSizeColumnWidth: L(true), wordWrap: L(false) } }],
       values,
-      grid: [{ properties: { gridHorizontal: L(true), gridHorizontalColor: col('#202027'), gridHorizontalWeight: L(1), gridVertical: L(false), rowPadding: L(rowPad), outlineColor: col(C.edge), textSize: L(fontSize) } }],
+      grid: [{ properties: { gridHorizontal: L(true), gridHorizontalColor: col('#262040'), gridHorizontalWeight: L(1), gridVertical: L(false), rowPadding: L(rowPad), outlineColor: col(C.edge), textSize: L(fontSize) } }],
       total: [{ properties: { totals: L(false) } }],
     },
     visualContainerObjects: {
@@ -394,7 +394,7 @@ const HB = { titleY: 16, titleH: 90, rowY: 116, rowH: 48, navW: 290 }
 const slicerPos = () => ({ ...rect([9, 1, 13, 2]), y: TC.y, height: 160 - TC.y, abs: true })
 const LOGO = { file: 'sm-logo.png', size: 76, gap: 18 }
 // Title card: a framed panel holding the logo and the page title, set apart from the nav row below.
-const TC = { y: 10, height: 98, pad: 14, bg: '#151122', border: '#3A2D5C' }
+const TC = { y: 10, height: 98, pad: 14, bg: C.panel, border: C.edge }
 function titleCard(p, r) {
   add(p, 'title_card', { x: r.x, y: TC.y, width: r.width, height: TC.height, abs: true }, {
     visualType: 'shape',

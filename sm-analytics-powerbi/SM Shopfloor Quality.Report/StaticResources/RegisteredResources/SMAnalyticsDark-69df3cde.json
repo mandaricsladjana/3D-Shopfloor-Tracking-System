@@ -20,9 +20,9 @@
   "foreground": "#EDEDF0",
   "foregroundNeutralSecondary": "#A3A3AD",
   "foregroundNeutralTertiary": "#76767F",
-  "background": "#121216",
-  "backgroundLight": "#17171C",
-  "backgroundNeutral": "#26262E",
+  "background": "#151122",
+  "backgroundLight": "#1B1629",
+  "backgroundNeutral": "#3A2D5C",
   "tableAccent": "#8B5CF6",
   "textClasses": {
     "callout": {
@@ -54,7 +54,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#121216"
+                "color": "#151122"
               }
             },
             "transparency": 0
@@ -65,7 +65,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#26262E"
+                "color": "#3A2D5C"
               }
             },
             "radius": 10
