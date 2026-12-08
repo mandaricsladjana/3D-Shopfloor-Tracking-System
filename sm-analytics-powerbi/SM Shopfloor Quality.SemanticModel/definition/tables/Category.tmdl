@@ -7,7 +7,7 @@ table Category
 		lineageTag: 440670f1-5ae3-8c89-aee5-8dbb67f0db91
 		summarizeBy: none
 		sourceColumn: CategoryID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Category
@@ -16,7 +16,7 @@ table Category
 		summarizeBy: none
 		sourceColumn: Category
 		sortByColumn: 'Sort Order'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Category Short'
@@ -25,7 +25,7 @@ table Category
 		summarizeBy: none
 		sourceColumn: Category Short
 		sortByColumn: 'Sort Order'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Sort Order'
@@ -34,7 +34,7 @@ table Category
 		lineageTag: 8aaa43b0-b356-35b1-841a-6a9265c08353
 		summarizeBy: none
 		sourceColumn: Sort Order
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Category = m
@@ -50,3 +50,4 @@ table Category
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

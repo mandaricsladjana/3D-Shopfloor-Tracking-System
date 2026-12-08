@@ -6,7 +6,7 @@ table Issue
 		lineageTag: 236a8599-cfe9-cf7b-eee2-5173a3b8bfb5
 		summarizeBy: none
 		sourceColumn: Issue Code
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column LineID
@@ -15,7 +15,7 @@ table Issue
 		lineageTag: 59db9295-991e-1f78-ec37-4da20e3a6fa6
 		summarizeBy: none
 		sourceColumn: LineID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Description
@@ -23,7 +23,7 @@ table Issue
 		lineageTag: 8d5496c4-ab5c-89b3-35fd-b393ddaf1e6d
 		summarizeBy: none
 		sourceColumn: Description
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column CategoryID
@@ -32,7 +32,7 @@ table Issue
 		lineageTag: 342f5dd5-3f20-b15e-41de-328a058151ca
 		summarizeBy: none
 		sourceColumn: CategoryID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Workstation
@@ -40,7 +40,7 @@ table Issue
 		lineageTag: 7e5f2850-4035-b58f-804d-ad9d375ec03c
 		summarizeBy: none
 		sourceColumn: Workstation
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Workstation Code'
@@ -48,7 +48,7 @@ table Issue
 		lineageTag: f937fc90-dc2e-aad4-211b-785ac1f6fa8d
 		summarizeBy: none
 		sourceColumn: Workstation Code
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Supplier
@@ -56,7 +56,7 @@ table Issue
 		lineageTag: dbf5c6c5-dfd5-bf37-5000-a9ac2c86d394
 		summarizeBy: none
 		sourceColumn: Supplier
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Issue = m
@@ -72,3 +72,4 @@ table Issue
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

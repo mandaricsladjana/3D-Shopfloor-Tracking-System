@@ -7,7 +7,7 @@ table TargetMetric
 		summarizeBy: none
 		sourceColumn: [Metric]
 		sortByColumn: Sort
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Key
@@ -16,7 +16,7 @@ table TargetMetric
 		lineageTag: 463b0888-9a37-f9ba-ec55-182e8fd9c361
 		summarizeBy: none
 		sourceColumn: [Key]
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Sort
@@ -25,7 +25,7 @@ table TargetMetric
 		lineageTag: 624cbfec-179b-b5c5-8816-0358ba46ee94
 		summarizeBy: none
 		sourceColumn: [Sort]
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition TargetMetric = calculated
@@ -43,3 +43,4 @@ table TargetMetric
 				)
 
 	annotation PBI_Id = fcc0ad790aaab486e1fc980231841da4
+

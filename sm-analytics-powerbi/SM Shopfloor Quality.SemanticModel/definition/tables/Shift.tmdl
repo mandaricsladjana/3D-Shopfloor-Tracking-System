@@ -7,7 +7,7 @@ table Shift
 		lineageTag: 000e1a23-9dca-652d-7e31-9cacb2ca82cc
 		summarizeBy: none
 		sourceColumn: ShiftID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Shift
@@ -16,7 +16,7 @@ table Shift
 		summarizeBy: none
 		sourceColumn: Shift
 		sortByColumn: 'Sort Order'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Hours
@@ -24,7 +24,7 @@ table Shift
 		lineageTag: dfc457d6-84b9-be11-7103-f65f00ff88ea
 		summarizeBy: none
 		sourceColumn: Hours
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Sort Order'
@@ -33,7 +33,7 @@ table Shift
 		lineageTag: 64644551-daec-065d-98c7-3039c22018fc
 		summarizeBy: none
 		sourceColumn: Sort Order
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Shift = m
@@ -49,3 +49,4 @@ table Shift
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

@@ -6,8 +6,8 @@
     "y": 365,
     "width": 759,
     "height": 364,
-    "z": 6000,
-    "tabOrder": 6000
+    "z": 6600,
+    "tabOrder": 6600
   },
   "visual": {
     "visualType": "clusteredBarChart",

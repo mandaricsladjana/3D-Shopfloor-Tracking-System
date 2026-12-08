@@ -6,8 +6,8 @@
     "y": 365,
     "width": 916,
     "height": 285,
-    "z": 7400,
-    "tabOrder": 7400
+    "z": 8200,
+    "tabOrder": 8200
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",

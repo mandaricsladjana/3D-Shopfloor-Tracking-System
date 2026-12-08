@@ -7,7 +7,7 @@ table Line
 		lineageTag: e34a2c61-5ef0-4f82-65e4-c6da7aff421d
 		summarizeBy: none
 		sourceColumn: LineID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line No'
@@ -15,7 +15,7 @@ table Line
 		lineageTag: e8619ee4-83db-f75f-83d2-4b8f6eba2794
 		summarizeBy: none
 		sourceColumn: Line No
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Code'
@@ -24,7 +24,7 @@ table Line
 		summarizeBy: none
 		sourceColumn: Line Code
 		sortByColumn: 'Line No'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Short'
@@ -33,7 +33,7 @@ table Line
 		summarizeBy: none
 		sourceColumn: Line Short
 		sortByColumn: 'Line No'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Name'
@@ -41,7 +41,7 @@ table Line
 		lineageTag: 10c507e5-afeb-f3b3-c559-f2ce5a7a4304
 		summarizeBy: none
 		sourceColumn: Line Name
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Label'
@@ -50,7 +50,7 @@ table Line
 		summarizeBy: none
 		sourceColumn: Line Label
 		sortByColumn: 'Line No'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Type'
@@ -59,7 +59,7 @@ table Line
 		lineageTag: 2a6ad6b7-a579-df1a-9e6f-07157bdee6ca
 		summarizeBy: none
 		sourceColumn: Line Type
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Product
@@ -67,7 +67,7 @@ table Line
 		lineageTag: c3748e55-14ed-285f-8c11-b88c47379d1b
 		summarizeBy: none
 		sourceColumn: Product
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Scrap Unit Cost'
@@ -76,7 +76,7 @@ table Line
 		lineageTag: ba0551e6-5a9e-4d4d-7c68-20ce2ab103ec
 		summarizeBy: none
 		sourceColumn: Scrap Unit Cost
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Rework Unit Cost'
@@ -85,7 +85,7 @@ table Line
 		lineageTag: 29667acf-4743-fcf9-7519-4fc800a4ee1d
 		summarizeBy: none
 		sourceColumn: Rework Unit Cost
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Target PPM Value'
@@ -94,7 +94,7 @@ table Line
 		lineageTag: 0c14bff3-5737-0920-72af-841a8da08b0b
 		summarizeBy: none
 		sourceColumn: Target PPM Value
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Target Scrap Pct Value'
@@ -103,7 +103,7 @@ table Line
 		lineageTag: ae3ff681-bc82-c21e-d8df-a3cd2cbb170b
 		summarizeBy: none
 		sourceColumn: Target Scrap Pct Value
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Target Rework Pct Value'
@@ -112,7 +112,7 @@ table Line
 		lineageTag: f22da291-de3c-e28f-47a2-871434423f5f
 		summarizeBy: none
 		sourceColumn: Target Rework Pct Value
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Target COPQ Per Unit Value'
@@ -121,7 +121,7 @@ table Line
 		lineageTag: 52a67ac8-355a-54d2-13c1-24e75e127268
 		summarizeBy: none
 		sourceColumn: Target COPQ Per Unit Value
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Target FPY Pct Value'
@@ -130,7 +130,7 @@ table Line
 		lineageTag: e7f5985c-cedf-6c41-765c-304f6d3bb256
 		summarizeBy: none
 		sourceColumn: Target FPY Pct Value
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Map X'
@@ -139,7 +139,7 @@ table Line
 		lineageTag: 99ac5815-58e7-0950-80a9-ed49d14bba49
 		summarizeBy: sum
 		sourceColumn: Map X
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Map Y'
@@ -148,7 +148,7 @@ table Line
 		lineageTag: c6579bbe-53ef-6363-9f20-0325f44cfe2d
 		summarizeBy: sum
 		sourceColumn: Map Y
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line Insight Name' = "Line " & FORMAT(Line[Line No], "00") & " (" & Line[Line Name] & ")"
@@ -156,7 +156,7 @@ table Line
 		isHidden
 		lineageTag: 5a77a3c7-3eca-bb7a-59af-6e3904054171
 		summarizeBy: none
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Line = m
@@ -172,3 +172,4 @@ table Line
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

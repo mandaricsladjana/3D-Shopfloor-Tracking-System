@@ -3,13 +3,15 @@ table DefectDetail
 
 	column Date
 		dataType: dateTime
-		formatString: dd mmm yyyy
 		isHidden
+		formatString: dd mmm yyyy
 		lineageTag: 45a8fc0b-7e21-5e65-4fac-3fdc97a1e1c0
 		summarizeBy: none
 		sourceColumn: Date
-	
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column ShiftID
 		dataType: string
@@ -17,7 +19,7 @@ table DefectDetail
 		lineageTag: e0523c07-802c-6226-97e0-711d543282a6
 		summarizeBy: none
 		sourceColumn: ShiftID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column IssueCode
@@ -26,7 +28,7 @@ table DefectDetail
 		lineageTag: 62c9c96b-ed49-84d6-0453-e985096b04f7
 		summarizeBy: none
 		sourceColumn: IssueCode
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Occurrences
@@ -35,7 +37,7 @@ table DefectDetail
 		lineageTag: 5db2d044-4167-c0a5-1252-c5bae3b650aa
 		summarizeBy: sum
 		sourceColumn: Occurrences
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column ScrapUnits
@@ -44,7 +46,7 @@ table DefectDetail
 		lineageTag: 8a0fd2c1-0620-7634-2e27-8fec965f6195
 		summarizeBy: sum
 		sourceColumn: ScrapUnits
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column ReworkUnits
@@ -53,7 +55,7 @@ table DefectDetail
 		lineageTag: 4267a9f9-c11a-bf36-c6e3-9fb41b4f49eb
 		summarizeBy: sum
 		sourceColumn: ReworkUnits
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column ScrapCost
@@ -62,7 +64,7 @@ table DefectDetail
 		lineageTag: 87924ae4-8a79-092c-7d17-6369700c811e
 		summarizeBy: sum
 		sourceColumn: ScrapCost
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column ReworkCost
@@ -71,7 +73,7 @@ table DefectDetail
 		lineageTag: e0fa0d0a-433d-199a-bd1c-3a535e049a1d
 		summarizeBy: sum
 		sourceColumn: ReworkCost
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition DefectDetail = m
@@ -87,3 +89,4 @@ table DefectDetail
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

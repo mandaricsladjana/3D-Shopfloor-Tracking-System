@@ -6,7 +6,7 @@ table Complaints
 		lineageTag: c6a367f5-80eb-9a25-a1ab-5dbe66ee16c0
 		summarizeBy: none
 		sourceColumn: Complaint ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line ID'
@@ -14,7 +14,7 @@ table Complaints
 		lineageTag: 2d4f0b34-9203-da86-5bcf-6993a73f2882
 		summarizeBy: none
 		sourceColumn: Line ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Date
@@ -23,8 +23,10 @@ table Complaints
 		lineageTag: e593474b-4d21-951c-e896-f2b3aab08954
 		summarizeBy: none
 		sourceColumn: Date
-	
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column IssueCode
 		dataType: string
@@ -32,7 +34,7 @@ table Complaints
 		lineageTag: a4c33bb5-0c43-721a-0f53-cbbf98e0fbff
 		summarizeBy: none
 		sourceColumn: IssueCode
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Customer
@@ -40,7 +42,7 @@ table Complaints
 		lineageTag: c2f56c03-28dd-ba46-350d-dd4c1c61d699
 		summarizeBy: none
 		sourceColumn: Customer
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Qty
@@ -49,7 +51,7 @@ table Complaints
 		lineageTag: e48937b3-ad0b-7014-f5c4-13a001dfd02b
 		summarizeBy: sum
 		sourceColumn: Qty
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Cost
@@ -58,7 +60,7 @@ table Complaints
 		lineageTag: 50ba297f-5f3f-6ee0-5d32-0ac16f2065b2
 		summarizeBy: sum
 		sourceColumn: Cost
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Supplier Related'
@@ -66,7 +68,7 @@ table Complaints
 		lineageTag: 7ddfd9c0-fcd4-2b3f-34f2-417a3faa88ac
 		summarizeBy: none
 		sourceColumn: Supplier Related
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column '8D ID'
@@ -74,7 +76,7 @@ table Complaints
 		lineageTag: 9e02e06f-c6d1-d83c-c417-c73c7a53384f
 		summarizeBy: none
 		sourceColumn: 8D ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Complaints = m
@@ -90,3 +92,4 @@ table Complaints
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

@@ -4,12 +4,12 @@ table Date
 
 	column Date
 		dataType: dateTime
-		formatString: dd mmm yyyy
 		isKey
+		formatString: dd mmm yyyy
 		lineageTag: 2d5245f0-2286-d64a-3cf9-1faa47bdc274
 		summarizeBy: none
 		sourceColumn: [Date]
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Week Start' = 'Date'[Date] - WEEKDAY('Date'[Date], 3)
@@ -17,7 +17,7 @@ table Date
 		formatString: dd mmm
 		lineageTag: b780407a-013f-3f51-d97e-f4c5549cffa0
 		summarizeBy: none
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Week = "W" & FORMAT(WEEKNUM('Date'[Date], 21), "00")
@@ -25,7 +25,7 @@ table Date
 		lineageTag: 199a0e07-5ba4-3eba-611f-2a2a6edb7fec
 		summarizeBy: none
 		sortByColumn: 'Week Start'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Month = FORMAT('Date'[Date], "mmm yyyy")
@@ -33,21 +33,21 @@ table Date
 		lineageTag: 9c49c257-101d-794d-aa64-c02807726b7e
 		summarizeBy: none
 		sortByColumn: 'Month Start'
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Month Start' = DATE(YEAR('Date'[Date]), MONTH('Date'[Date]), 1)
 		dataType: dateTime
-		formatString: mmm yyyy
 		isHidden
+		formatString: mmm yyyy
 		lineageTag: 0a13388f-0793-256c-09fd-0d02b2129bac
 		summarizeBy: none
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Date = calculated
 		mode: import
-		source =
-				CALENDAR(DATE(2026, 6, 6), DATE(2026, 12, 4))
+		source = CALENDAR(DATE(2026, 6, 6), DATE(2026, 12, 4))
 
 	annotation PBI_Id = 9c7d2019941179c43bcdb94342a8c9ed
+

@@ -6,7 +6,7 @@ table EightD
 		lineageTag: b95eb7a8-3b2a-7f06-654e-9a441968d308
 		summarizeBy: none
 		sourceColumn: 8D ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Line ID'
@@ -14,7 +14,7 @@ table EightD
 		lineageTag: 7f11484c-ffdf-1c24-98ae-be0dbf1a9b3b
 		summarizeBy: none
 		sourceColumn: Line ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column IssueCode
@@ -23,7 +23,7 @@ table EightD
 		lineageTag: e699aee2-21eb-933c-d668-57ce7f709282
 		summarizeBy: none
 		sourceColumn: IssueCode
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Source
@@ -31,7 +31,7 @@ table EightD
 		lineageTag: 46e65776-af92-1b21-61b7-456bcf7ef805
 		summarizeBy: none
 		sourceColumn: Source
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column Opened
@@ -40,8 +40,10 @@ table EightD
 		lineageTag: 1ae91286-84b4-4848-03c0-d62a6ea69d53
 		summarizeBy: none
 		sourceColumn: Opened
-	
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Due
 		dataType: dateTime
@@ -49,8 +51,10 @@ table EightD
 		lineageTag: e19557aa-ca02-29a9-e5ae-f2d042784a02
 		summarizeBy: none
 		sourceColumn: Due
-	
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Closed
 		dataType: dateTime
@@ -58,15 +62,17 @@ table EightD
 		lineageTag: 64036bec-efdd-4178-af0d-5dc7f4844fa0
 		summarizeBy: none
 		sourceColumn: Closed
-	
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Planned Days'
 		dataType: int64
 		lineageTag: 10330996-67cd-23ba-1e2b-d7ffd429981f
 		summarizeBy: none
 		sourceColumn: Planned Days
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Complaint ID'
@@ -74,7 +80,7 @@ table EightD
 		lineageTag: 8a793483-5c98-badb-4a7a-4a9ea4acb096
 		summarizeBy: none
 		sourceColumn: Complaint ID
-	
+
 		annotation SummarizationSetBy = Automatic
 
 	partition EightD = m
@@ -90,3 +96,4 @@ table EightD
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

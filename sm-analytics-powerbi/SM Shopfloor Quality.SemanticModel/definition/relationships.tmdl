@@ -4,7 +4,7 @@ relationship 129b90c4-9300-9550-cd57-00d6d96b9cd9
 
 relationship ac12200b-94e3-2652-08a6-ffdd741a0d41
 	fromColumn: Production.Date
-	toColumn: 'Date'.Date
+	toColumn: Date.Date
 
 relationship 42287a12-b05b-1f6d-fcca-120e70cb854c
 	fromColumn: Production.ShiftID
@@ -16,7 +16,7 @@ relationship c278e45d-a097-ce2a-b534-896da91168b8
 
 relationship 5a393d1b-cfc3-1093-5b2d-8e5558abd637
 	fromColumn: DefectDetail.Date
-	toColumn: 'Date'.Date
+	toColumn: Date.Date
 
 relationship 82d2037e-08ba-3e72-5d15-96fd3e44f318
 	fromColumn: DefectDetail.ShiftID
@@ -36,7 +36,7 @@ relationship 0d284b82-c9b7-96ff-6edb-960a53d7b9d0
 
 relationship 1805b0cd-6349-aff5-7905-1d7e7e120f92
 	fromColumn: Complaints.Date
-	toColumn: 'Date'.Date
+	toColumn: Date.Date
 
 relationship 37c4c1f8-ad5c-60bb-d7d3-c5667d6be563
 	fromColumn: CorrectiveActions.IssueCode
@@ -45,3 +45,4 @@ relationship 37c4c1f8-ad5c-60bb-d7d3-c5667d6be563
 relationship 069de1d1-2817-d4d1-01bf-816579ebe1d5
 	fromColumn: EightD.IssueCode
 	toColumn: Issue.'Issue Code'
+

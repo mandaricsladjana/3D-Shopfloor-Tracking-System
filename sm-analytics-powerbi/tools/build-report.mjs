@@ -390,9 +390,47 @@ function notBlankFilter(id, entity, column) {
 
 // ---------- header band shared by pages ----------
 const HB = { titleY: 16, titleH: 90, rowY: 116, rowH: 48, navW: 290 }
-const slicerPos = () => ({ ...rect([9, 1, 13, 2]), y: 24, height: 136, abs: true })
+// Date filter: top edge level with the title card (TC.y), bottom edge unchanged at y=160.
+const slicerPos = () => ({ ...rect([9, 1, 13, 2]), y: TC.y, height: 160 - TC.y, abs: true })
+const LOGO = { file: 'sm-logo.png', size: 76, gap: 18 }
+// Title card: a framed panel holding the logo and the page title, set apart from the nav row below.
+const TC = { y: 10, height: 98, pad: 14, bg: '#151122', border: '#3A2D5C' }
+function titleCard(p, r) {
+  add(p, 'title_card', { x: r.x, y: TC.y, width: r.width, height: TC.height, abs: true }, {
+    visualType: 'shape',
+    objects: {
+      shape: [{ properties: { tileShape: L('rectangle') } }],
+      fill: [{ properties: { show: L(false) } }],
+      outline: [{ properties: { show: L(false) } }],
+    },
+    visualContainerObjects: {
+      background: [{ properties: { show: L(true), color: col(TC.bg), transparency: L(0) } }],
+      border: [{ properties: { show: L(true), color: col(TC.border), radius: L(14), width: L(1) } }],
+      padding: [{ properties: { top: L(0), bottom: L(0), left: L(0), right: L(0) } }],
+      dropShadow: [{ properties: { show: L(false) } }],
+      visualHeader: [{ properties: { show: L(false) } }],
+      title: [{ properties: { show: L(false) } }],
+    },
+  })
+}
+function logo(p, x) {
+  // SM Analytics circle logo, left of the page title
+  add(p, 'brand_logo', { x, y: TC.y + Math.round((TC.height - LOGO.size) / 2), width: LOGO.size, height: LOGO.size, abs: true }, {
+    visualType: 'image',
+    objects: {
+      general: [{ properties: { imageUrl: { expr: { ResourcePackageItem: { PackageName: 'RegisteredResources', PackageType: 1, ItemName: LOGO.file } } } } }],
+      imageScaling: [{ properties: { imageScalingType: L('Fit') } }],
+    },
+    visualContainerObjects: { ...chrome({ transparent: true, pad: 0, alt: 'SM Analytics & Web Development logo' }) },
+  })
+}
 function header(p, title, sub) {
-  textbox(p, 'page_title', { ...rect([1, 1, 9, 2]), y: HB.titleY, height: HB.titleH, abs: true }, title, { size: 40, sub, subSize: 17 })
+  const r = rect([1, 1, 9, 2])
+  titleCard(p, r)
+  logo(p, r.x + TC.pad)
+  const tx = r.x + TC.pad + LOGO.size + LOGO.gap
+  const ty = sub ? TC.y + 6 : TC.y + 18
+  textbox(p, 'page_title', { x: tx, y: ty, width: r.x + r.width - TC.pad - tx, height: TC.height - (ty - TC.y) - 4, abs: true }, title, { size: 40, sub, subSize: 17 })
   brandBar(p)
 }
 
@@ -731,13 +769,14 @@ const theme = {
 fs.mkdirSync(RES, { recursive: true })
 for (const f of fs.readdirSync(RES)) if (f.startsWith(THEME_NAME)) fs.rmSync(path.join(RES, f))
 fs.writeFileSync(path.join(RES, themeFile), JSON.stringify(theme, null, 2))
-fs.copyFileSync(path.join(root, 'assets', 'shopfloor-3d.png'), path.join(RES, 'shopfloor-3d.png'))
+for (const f of ['shopfloor-3d.png']) if (fs.existsSync(path.join(RES, f))) fs.rmSync(path.join(RES, f))
+fs.copyFileSync(path.join(root, 'assets', LOGO.file), path.join(RES, LOGO.file))
 
 const reportPath = path.join(DEF, 'report.json')
 const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'))
 report.themeCollection.customTheme = { name: themeFile, reportVersionAtImport: report.themeCollection.baseTheme.reportVersionAtImport, type: 'RegisteredResources' }
 report.resourcePackages = report.resourcePackages.filter((r) => r.name !== 'RegisteredResources')
-report.resourcePackages.push({ name: 'RegisteredResources', type: 'RegisteredResources', items: [{ name: themeFile, path: themeFile, type: 'CustomTheme' }, { name: 'shopfloor-3d.png', path: 'shopfloor-3d.png', type: 'Image' }] })
+report.resourcePackages.push({ name: 'RegisteredResources', type: 'RegisteredResources', items: [{ name: themeFile, path: themeFile, type: 'CustomTheme' }, { name: LOGO.file, path: LOGO.file, type: 'Image' }] })
 report.resourcePackages = report.resourcePackages.filter((r) => r.type !== 'CustomVisual')
 report.resourcePackages.push({ name: VISUAL3D.guid, type: 'CustomVisual', items: [{ name: VISUAL3D.guid + '.pbiviz.json', path: VISUAL3D.guid + '.pbiviz.json', type: 'CustomVisualMetadata' }] })
 report.settings = { ...report.settings, hideVisualContainerHeader: true }

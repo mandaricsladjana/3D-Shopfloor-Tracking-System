@@ -1,20 +1,6 @@
 table _Measures
 	lineageTag: 5d057e6e-e53f-d253-0f91-d4fcd4c78bb1
 
-	column Hidden
-		dataType: string
-		isHidden
-		lineageTag: 497aaa05-e30e-d60f-421a-7ca38d247b6d
-		summarizeBy: none
-		sourceColumn: [Hidden]
-	
-		annotation SummarizationSetBy = Automatic
-
-	partition _Measures = calculated
-		mode: import
-		source =
-				ROW("Hidden", BLANK())
-
 	/// Units produced
 	measure Produced = SUM(Production[Produced])
 		formatString: #,0
@@ -1280,4 +1266,18 @@ table _Measures
 		displayFolder: 10 Insights
 		lineageTag: 342052da-ea01-7d6f-6068-fa4ecac520ab
 
+	column Hidden
+		dataType: string
+		isHidden
+		lineageTag: 497aaa05-e30e-d60f-421a-7ca38d247b6d
+		summarizeBy: none
+		sourceColumn: [Hidden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Hidden", BLANK())
+
 	annotation PBI_Id = 4c165f8ed70f30a62095d68912ca8ef7
+
